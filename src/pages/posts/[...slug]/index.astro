@@ -76,7 +76,11 @@ const {
 } = post.data;
 
 const { Content, headings } = await render(post);
-const tocHeadings = config.features.toc && !hideToc ? headings : [];
+// The generated "Footnotes" heading isn't a section of the post, so it stays out of the TOC.
+const tocHeadings =
+  config.features.toc && !hideToc
+    ? headings.filter(h => h.slug !== "footnote-label")
+    : [];
 
 let ogImageUrl: string | undefined;
 
