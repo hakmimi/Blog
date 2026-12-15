@@ -11,6 +11,7 @@ import { SOURCES, type SourceKey } from "@/utils/sources";
 import config from "@/config";
 import { profile } from "@/astro-paper.config";
 import { getAssetPath } from "@/utils/withBase";
+import SubscribeBox from "@/components/SubscribeBox.astro";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const posts = getPostsByPubDate(await getCollection("posts"));
@@ -101,6 +102,7 @@ const initials = (words.length > 1 ? words[0][0] + words.at(-1)![0] : words[0][0
           <p>Every post placed by the year its article came out.</p>
           <a href={getRelativeLocaleUrl(locale, "timeline")} class="text-accent mt-1 inline-block font-semibold hover:underline">Open the timeline →</a>
         </div>
+        <SubscribeBox />
         <div>
           <h2 class="text-foreground mb-1.5 font-semibold">Code</h2>
           <a href={labUrl} class="text-accent font-semibold hover:underline">ai-engineering-lab on GitHub →</a>

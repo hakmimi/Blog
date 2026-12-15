@@ -9,6 +9,7 @@ export const profile = {
   photo: "", // TODO(yitzhak): add public/images/yitzhak.jpg, then set "images/yitzhak.jpg"
   linkedin: "", // TODO(yitzhak): linkedin url
   email: "", // TODO(yitzhak): email
+  newsletter: "", // TODO(yitzhak): newsletter url, e.g. a Buttondown sign-up page
   labRepo: "https://github.com/hakmimi/ai-engineering-lab",
 };
 

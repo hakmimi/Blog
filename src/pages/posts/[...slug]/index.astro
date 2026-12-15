@@ -9,6 +9,7 @@ import ArticleInfo from "@/components/ArticleInfo.astro";
 import PostMeta from "@/components/PostMeta.astro";
 import VerdictPill from "@/components/VerdictPill.astro";
 import SeriesNav from "@/components/SeriesNav.astro";
+import SubscribeBox from "@/components/SubscribeBox.astro";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyStr } from "@/utils/slugify";
@@ -176,6 +177,8 @@ const ogImage = ogImageUrl
         >Suggest one</a
       >.
     </p>
+
+    <SubscribeBox class="mt-6" />
 
     <hr class="my-8 border-dashed" />
 
