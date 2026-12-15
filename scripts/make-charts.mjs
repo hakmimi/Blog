@@ -93,7 +93,7 @@ const CHARTS = [
           ["0 · rules only", "Rules only"],
           ["1 · one prompt", "Model reads every session"],
           ["2 · the article's way", "The article's way"],
-          ["2-cheap", "Article's cheap mode (model reads flags only)"],
+          ["2-cheap", "The article's cheap mode"],
         ],
         highlight: ["0 · rules only", "2-cheap"],
       },
