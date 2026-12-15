@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 574" width="720" height="574" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Held-out databases: five workflows vs a free agent">
+<title>Held-out databases: five workflows vs a free agent</title>
+<text x="0" y="30" font-size="19" font-weight="700" fill="#0f172a">Held-out databases: five workflows vs a free agent</text>
+<text x="0" y="68" font-size="13.5" font-weight="600" fill="#64748b">Answers right · Held-out set (60 questions, 5 other databases)</text>
+<text x="290" y="100" font-size="14" text-anchor="end" fill="#0f172a">One prompt</text>
+<rect x="300" y="86" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="86" width="213.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="521.5" y="100" font-size="14" font-weight="400" fill="#0f172a">61%</text>
+<text x="290" y="130" font-size="14" text-anchor="end" fill="#0f172a">Routing</text>
+<rect x="300" y="116" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="116" width="203.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="511.0" y="130" font-size="14" font-weight="400" fill="#0f172a">58%</text>
+<text x="290" y="160" font-size="14" text-anchor="end" fill="#0f172a">Routing + handoff</text>
+<rect x="300" y="146" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="146" width="206.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="514.5" y="160" font-size="14" font-weight="400" fill="#0f172a">59%</text>
+<text x="290" y="190" font-size="14" text-anchor="end" fill="#0f172a">Parallel vote</text>
+<rect x="300" y="176" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="176" width="206.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="514.5" y="190" font-size="14" font-weight="400" fill="#0f172a">59%</text>
+<text x="290" y="220" font-size="14" text-anchor="end" fill="#0f172a">Orchestrator-worker</text>
+<rect x="300" y="206" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="206" width="199.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="507.5" y="220" font-size="14" font-weight="400" fill="#0f172a">57%</text>
+<text x="290" y="250" font-size="14" text-anchor="end" fill="#0f172a">Evaluator-optimizer</text>
+<rect x="300" y="236" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="236" width="213.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="521.5" y="250" font-size="14" font-weight="400" fill="#0f172a">61%</text>
+<text x="290" y="280" font-size="14" text-anchor="end" fill="#0f172a">Free agent with tools</text>
+<rect x="300" y="266" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="266" width="157.5" height="18" rx="3" fill="#0d9488"/>
+<text x="465.5" y="280" font-size="14" font-weight="700" fill="#0f172a">45%</text>
+<text x="0" y="316" font-size="13.5" font-weight="600" fill="#64748b">Same answer in all 3 runs · Held-out set (60 questions, 5 other databases)</text>
+<text x="290" y="348" font-size="14" text-anchor="end" fill="#0f172a">One prompt</text>
+<rect x="300" y="334" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="334" width="290.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="598.5" y="348" font-size="14" font-weight="400" fill="#0f172a">83%</text>
+<text x="290" y="378" font-size="14" text-anchor="end" fill="#0f172a">Routing</text>
+<rect x="300" y="364" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="364" width="290.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="598.5" y="378" font-size="14" font-weight="400" fill="#0f172a">83%</text>
+<text x="290" y="408" font-size="14" text-anchor="end" fill="#0f172a">Routing + handoff</text>
+<rect x="300" y="394" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="394" width="273.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="581.0" y="408" font-size="14" font-weight="400" fill="#0f172a">78%</text>
+<text x="290" y="438" font-size="14" text-anchor="end" fill="#0f172a">Parallel vote</text>
+<rect x="300" y="424" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="424" width="304.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="612.5" y="438" font-size="14" font-weight="400" fill="#0f172a">87%</text>
+<text x="290" y="468" font-size="14" text-anchor="end" fill="#0f172a">Orchestrator-worker</text>
+<rect x="300" y="454" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="454" width="290.5" height="18" rx="3" fill="#94a3b8"/>
+<text x="598.5" y="468" font-size="14" font-weight="400" fill="#0f172a">83%</text>
+<text x="290" y="498" font-size="14" text-anchor="end" fill="#0f172a">Evaluator-optimizer</text>
+<rect x="300" y="484" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="484" width="322.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="630.0" y="498" font-size="14" font-weight="400" fill="#0f172a">92%</text>
+<text x="290" y="528" font-size="14" text-anchor="end" fill="#0f172a">Free agent with tools</text>
+<rect x="300" y="514" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="514" width="213.5" height="18" rx="3" fill="#0d9488"/>
+<text x="521.5" y="528" font-size="14" font-weight="700" fill="#0f172a">61%</text>
+<text x="0" y="564" font-size="12" fill="#64748b">Source: github.com/hakmimi/ai-engineering-lab · topics/09-agentic-patterns-bird/results.md</text>
+</svg>

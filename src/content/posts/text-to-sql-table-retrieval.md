@@ -25,6 +25,8 @@ Before a data bot writes any SQL, it has to find the right tables. LinkedIn and 
 
 Plain search found every needed table for only 22% of held-out questions. Letting an LLM pick 7 of the closest 20 doubled that to 45%, and adding table descriptions or Pinterest's summaries took it to 55–61%. That costs well under a tenth of a cent per question.
 
+![Bar chart of held-out questions where every needed table was found: keyword search 1%, embedding search 22%, LLM picks 45%, with descriptions 55%, and 75–78% after adding 3 tables joined by foreign key.](/Blog/charts/text-to-sql-table-retrieval.svg)
+
 The surprise was how little the LLM lost. When all the needed tables were in the 20 it was shown, it nearly always kept them. In about 4 questions out of 10, at least one needed table never made it into the 20. A smarter picker can't fix that.
 
 ## The schema knows what search doesn't

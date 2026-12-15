@@ -21,6 +21,8 @@ When I build something with an LLM, my first try is almost always one long promp
 
 On made-up insurance claims, one prompt on a small model got every decision right on the main set. The best workflow came close, but never caught up, at 4–5× the cost. On a harder set, one prompt got 94% and the parallel and chain versions fell to 70–76%. On 60 real NDAs with lawyer-written labels, one prompt got 82–83% and every workflow came in lower[^2].
 
+![Bar chart of decisions right on the harder claims: one big prompt 94%, route 94%, + parallel 76%, + chain 70%, and one big prompt on a bigger model 96%.](/Blog/charts/prompt-vs-workflow.svg)
+
 The workflows all failed the same way. A checker that sees one document alone reads it word for word: a parked car "has no driver", so the driver's license is "wrong". A yes-or-no step can't say "part of it", so one excluded doctor's visit declined a whole claim. And a step that only sees the router's picks can't find a clause the router missed.
 
 That's not the model being dumb. It's the model doing what it was asked, with less context than it needed.

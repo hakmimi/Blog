@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 266" width="720" height="266" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Harder claims: decisions right, by setup">
+<title>Harder claims: decisions right, by setup</title>
+<text x="0" y="30" font-size="19" font-weight="700" fill="#0f172a">Harder claims: decisions right, by setup</text>
+<text x="0" y="68" font-size="13.5" font-weight="600" fill="#64748b">Hard set</text>
+<text x="290" y="100" font-size="14" text-anchor="end" fill="#0f172a">One big prompt</text>
+<rect x="300" y="86" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="86" width="329.0" height="18" rx="3" fill="#0d9488"/>
+<text x="637.0" y="100" font-size="14" font-weight="700" fill="#0f172a">94%</text>
+<text x="290" y="130" font-size="14" text-anchor="end" fill="#0f172a">Route</text>
+<rect x="300" y="116" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="116" width="329.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="637.0" y="130" font-size="14" font-weight="400" fill="#0f172a">94%</text>
+<text x="290" y="160" font-size="14" text-anchor="end" fill="#0f172a">+ parallel</text>
+<rect x="300" y="146" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="146" width="266.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="574.0" y="160" font-size="14" font-weight="400" fill="#0f172a">76%</text>
+<text x="290" y="190" font-size="14" text-anchor="end" fill="#0f172a">+ chain</text>
+<rect x="300" y="176" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="176" width="245.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="553.0" y="190" font-size="14" font-weight="400" fill="#0f172a">70%</text>
+<text x="290" y="220" font-size="14" text-anchor="end" fill="#0f172a">One big prompt, bigger model</text>
+<rect x="300" y="206" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="206" width="336.0" height="18" rx="3" fill="#0d9488"/>
+<text x="644.0" y="220" font-size="14" font-weight="700" fill="#0f172a">96%</text>
+<text x="0" y="256" font-size="12" fill="#64748b">Source: github.com/hakmimi/ai-engineering-lab · topics/01-prompt-vs-workflow-claimsflow/results.md</text>
+</svg>

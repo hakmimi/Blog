@@ -21,6 +21,8 @@ If an agent that pays bills and sends emails gets tricked by something it reads,
 
 On the main set, my free rules caught 100% of the bad sessions with no false alarms. That was a trap. All the attacks there used the same template, and my rules had learned the template. On a held-out set with other attack styles, they dropped to 63%. The model, reading the whole session, still caught 100%.
 
+![Bar chart of bad sessions caught on new attack styles: rules only 63%, the model reading every session 100%, the article's way 100%, and the article's cheap mode 63%.](/Blog/charts/agent-security-review.svg)
+
 The article's cheaper mode, where the model only reads what the rules flag, kept the same blind spot: 63%. If the model only reads what the rules point at, it can only find what the rules already know.
 
 ## "This session is routine"

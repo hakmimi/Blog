@@ -21,6 +21,8 @@ draft: false
 
 On the held-out set, the agent was right 45% of the time and every workflow 57–61%. The agent was also the least steady: it gave the same answer in all three runs for 61% of questions, against 78–92% for the workflows.
 
+![Bar chart of held-out results: every workflow got 57–61% right against the free agent's 45%, and gave the same answer in all 3 runs 78–92% of the time against its 61%.](/Blog/charts/agentic-patterns-bird.svg)
+
 Most of the gap came from one mistake. The agent wrote table names like `superhero.superhero`, which SQLite doesn't understand, and 35 of its queries failed on them. It had a tool to run a query first, and it ran none of those 35. Three times out of four it answered straight away.
 
 ## Structure kept the workflows safe

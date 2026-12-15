@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 274" width="720" height="274" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Long contract pack: caching off vs on">
+<title>Long contract pack: caching off vs on</title>
+<text x="0" y="30" font-size="19" font-weight="700" fill="#0f172a">Long contract pack: caching off vs on</text>
+<text x="0" y="68" font-size="13.5" font-weight="600" fill="#64748b">Cost per chat · Test 2 — Caching: cache-friendly vs cache-busting prompts</text>
+<text x="290" y="100" font-size="14" text-anchor="end" fill="#0f172a">Caching off</text>
+<rect x="300" y="86" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="86" width="318.2" height="18" rx="3" fill="#94a3b8"/>
+<text x="626.2" y="100" font-size="14" font-weight="400" fill="#0f172a">$0.1354</text>
+<text x="290" y="130" font-size="14" text-anchor="end" fill="#0f172a">Caching on</text>
+<rect x="300" y="116" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="116" width="49.1" height="18" rx="3" fill="#0d9488"/>
+<text x="357.1" y="130" font-size="14" font-weight="700" fill="#0f172a">$0.0209</text>
+<text x="0" y="166" font-size="13.5" font-weight="600" fill="#64748b">Seconds to the first word (turns 2–17) · Test 2 — Caching: cache-friendly vs cache-busting prompts</text>
+<text x="290" y="198" font-size="14" text-anchor="end" fill="#0f172a">Caching off</text>
+<rect x="300" y="184" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="184" width="244.8" height="18" rx="3" fill="#94a3b8"/>
+<text x="552.8" y="198" font-size="14" font-weight="400" fill="#0f172a">1.20 s</text>
+<text x="290" y="228" font-size="14" text-anchor="end" fill="#0f172a">Caching on</text>
+<rect x="300" y="214" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="214" width="318.2" height="18" rx="3" fill="#0d9488"/>
+<text x="626.2" y="228" font-size="14" font-weight="700" fill="#0f172a">1.56 s</text>
+<text x="0" y="264" font-size="12" fill="#64748b">Source: github.com/hakmimi/ai-engineering-lab · topics/03-input-tokens-latency-contract-nli/results.md</text>
+</svg>

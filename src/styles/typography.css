@@ -127,6 +127,14 @@
     @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
   }
 
+  /* ===== Charts ===== */
+  /* scripts/make-charts.mjs draws them for light mode on a clear background. Inverting them
+     here follows the site's own theme toggle, which a media query inside an <img> SVG can't;
+     the hue turn brings the teal back to teal. */
+  html[data-theme="dark"] .app-prose img[src*="/charts/"] {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
   /* Styles for Shiki transformers */
   /* https://shiki.style/packages/transformers */
   .astro-code {

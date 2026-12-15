@@ -21,6 +21,8 @@ Everyone building text-to-SQL seems to agree that the hard part is finding the r
 
 Handing the writer exactly the right tables gave +6 points on the main set and +1 on the held-out set, which is about noise. Even with the right tables, the writer was wrong on 42–43% of questions.
 
+![Bar chart of answers right: handing the writer only the right tables gave 58% against 52% on the main set, and 57% against 56% on the held-out set.](/Blog/charts/text-to-sql-where-it-breaks.svg)
+
 The table agent was good at its job. It picked every right table 87–92% of the time, and never chose a table from the wrong database. Of its wrong answers, 75–80% had every right table. And about 20 questions per set were wrong in every setup and every run, whichever tables the writer saw.
 
 ## "It runs" says yes to almost everything

@@ -21,6 +21,8 @@ Anthropic's evaluator-optimizer pattern is simple: one model writes an answer, a
 
 SQL is a good test, because "right" isn't a matter of taste. You run the query and compare its rows with those of a known-correct query[^2]. One try got 54% on the main set and 59% on the held-out set. The grading loops landed within two points of that, which is noise.
 
+![Bar chart of held-out answers right: one try 59%, every grading loop 58–61%, and one try with the bigger model 71%.](/Blog/charts/evaluator-optimizer.svg)
+
 The reason is that the grader almost never disagreed. Reading the SQL, it said PASS to 87–94% of wrong queries. Seeing the result rows too, it was 81–82%. So a PASS meant the answer was right only 53–59% of the time, which is just the writer's own hit rate. And the loop took twice the time and money to tell me that.
 
 ## Reading can't see the data

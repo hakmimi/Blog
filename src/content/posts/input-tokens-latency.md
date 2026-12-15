@@ -21,6 +21,8 @@ Anthropic's latency guide says the model reads every input token before it write
 
 On the long pack, the first word came in 1.20 s with caching off and 1.56 s with it on, which is within noise. The guide shows 1.7 s going down to 0.5 s. Warming up the cache didn't help. Letting the server keep the chat cut the upload by 99.7%, and the first word stayed the same.
 
+![Bar chart for the long contract pack: caching cut the cost per chat from $0.1354 to $0.0209, while the first word came in 1.20 s with caching off and 1.56 s with it on.](/Blog/charts/input-tokens-latency.svg)
+
 ## Reading is cheap, my network isn't
 
 I think it's just arithmetic. On the small model, reading costs about 0.4 s per 100K tokens, so caching my whole pack could save about 0.3 s at most. But a tiny prompt already took 0.89 s to come back, and now and then a call took 4–10 s for no reason at all. A 0.3 s saving can't show through that.
