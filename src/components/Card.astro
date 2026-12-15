@@ -1,5 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { slugifyStr } from "@/utils/slugify";
+import config from "@/config";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import SourceLogos from "./SourceLogos.astro";
@@ -13,7 +16,8 @@ type Props = {
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
-const { title, description, source, articles, keyResult } = data;
+const { title, description, source, articles, keyResult, tags } = data;
+const locale = Astro.currentLocale ?? config.site.lang;
 // The card shows the summary's first sentence (the claim under test) so it fits in two lines;
 // the bold key result above it carries the finding. "1.20 s" is safe: a sentence ends at
 // [.!?] followed by a space and a capital letter.
@@ -42,4 +46,12 @@ const claim = description.match(/^.*?[.!?](?=\s+[A-Z"'])/)?.[0] ?? description;
   <div class="mt-2">
     <ArticleInfo articles={articles} />
   </div>
+  {/* Plain links, not <Tag>: its transition:name would repeat when two cards share a tag. */}
+  <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs" aria-label="Tags">
+    {tags.map(tag => (
+      <li>
+        <a href={getRelativeLocaleUrl(locale, `tags/${slugifyStr(tag)}/`)} class="text-muted-foreground hover:text-accent font-medium">#{tag}</a>
+      </li>
+    ))}
+  </ul>
 </li>
