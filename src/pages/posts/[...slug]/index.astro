@@ -7,6 +7,7 @@ import Tag from "@/components/Tag.astro";
 import SourceLogos from "@/components/SourceLogos.astro";
 import ArticleInfo from "@/components/ArticleInfo.astro";
 import PostMeta from "@/components/PostMeta.astro";
+import VerdictPill from "@/components/VerdictPill.astro";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyStr } from "@/utils/slugify";
@@ -129,7 +130,10 @@ const ogImage = ogImageUrl
       <SourceLogos sources={post.data.source} size="lg" />
     </h1>
 
-    <PostMeta post={post} size="lg" class="mt-2" />
+    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <VerdictPill verdict={post.data.verdict} />
+      <PostMeta post={post} size="lg" />
+    </div>
 
     <ArticleInfo articles={post.data.articles} size="lg" />
 

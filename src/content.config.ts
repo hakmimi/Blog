@@ -3,6 +3,7 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
 import { SOURCE_KEYS } from "@/utils/sources";
+import { VERDICT_KEYS } from "@/utils/verdicts";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -16,6 +17,8 @@ const posts = defineCollection({
       modDatetime: z.date().optional().nullable(),
       // When the experiment was last re-run; shown as "Re-run <date>" when set.
       lastRerun: z.coerce.date().optional(),
+      // What the test found about the claim: holds | partly | not-shown | contradicted.
+      verdict: z.enum(VERDICT_KEYS).optional(),
       title: z.string(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),

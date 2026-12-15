@@ -10,6 +10,7 @@ articles:
     url: "https://platform.claude.com/cookbook/managed-agents-cma-agent-security-review"
     date: 2026-10-16
 topics: ["04-agent-security-review-agentdojo"]
+verdict: partly # TODO(yitzhak): confirm verdict
 draft: false
 ---
 

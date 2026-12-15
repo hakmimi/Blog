@@ -10,6 +10,7 @@ articles:
     url: "https://platform.claude.com/cookbook/patterns-agents-basic-workflows"
     date: 2024-12-19
 topics: ["01-prompt-vs-workflow-claimsflow", "02-prompt-vs-workflow-contract-nli"]
+verdict: contradicted # TODO(yitzhak): confirm verdict
 draft: false
 ---
 

@@ -1,0 +1,24 @@
+---
+import { VERDICTS, type VerdictKey } from "@/utils/verdicts";
+
+type Props = { verdict?: VerdictKey; class?: string };
+
+const { verdict, class: className } = Astro.props;
+const v = verdict ? VERDICTS[verdict] : undefined;
+---
+
+{
+  v && (
+    <span
+      title={v.meaning}
+      class:list={[
+        "inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide",
+        v.pill,
+        className,
+      ]}
+    >
+      <span class="sr-only">Verdict: </span>
+      {v.label}
+    </span>
+  )
+}

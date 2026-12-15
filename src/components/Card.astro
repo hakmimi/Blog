@@ -5,6 +5,7 @@ import { toTransitionName } from "@/utils/toTransitionName";
 import SourceLogos from "./SourceLogos.astro";
 import ArticleInfo from "./ArticleInfo.astro";
 import PostMeta from "./PostMeta.astro";
+import VerdictPill from "./VerdictPill.astro";
 
 type Props = {
   variant?: "h2" | "h3";
@@ -28,7 +29,10 @@ const { title, description, source, articles } = data;
     </Heading>
     <SourceLogos sources={source} />
   </a>
-  <PostMeta post={Astro.props} class="mt-1" />
+  <div class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+    <VerdictPill verdict={data.verdict} />
+    <PostMeta post={Astro.props} />
+  </div>
   <p class="text-muted-foreground mt-1.5 line-clamp-3 text-[0.95rem] leading-relaxed">{description}</p>
   <div class="mt-2">
     <ArticleInfo articles={articles} />

@@ -10,6 +10,7 @@ articles:
     url: "https://www.uber.com/lb/en/blog/query-gpt/"
     date: 2024-09-19
 topics: ["07-text-to-sql-where-it-breaks"]
+verdict: not-shown # TODO(yitzhak): confirm verdict
 draft: false
 ---
 

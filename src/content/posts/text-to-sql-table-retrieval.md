@@ -14,6 +14,7 @@ articles:
     url: "https://medium.com/pinterest-engineering/how-we-built-text-to-sql-at-pinterest-30bad30dabff"
     date: 2024-04-02
 topics: ["06-text-to-sql-table-retrieval"]
+verdict: partly # TODO(yitzhak): confirm verdict
 draft: false
 ---
 

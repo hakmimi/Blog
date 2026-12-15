@@ -10,6 +10,7 @@ articles:
     url: "https://fme.safe.com/guides/ai-agent-architecture/ai-agentic-workflows/"
     date: 2025-05-14
 topics: ["09-agentic-patterns-bird"]
+verdict: holds # TODO(yitzhak): confirm verdict
 draft: false
 ---
 

@@ -10,6 +10,7 @@ articles:
     url: "https://platform.claude.com/cookbook/patterns-agents-evaluator-optimizer"
     date: 2024-12-19
 topics: ["05-evaluator-optimizer-text-to-sql"]
+verdict: contradicted # TODO(yitzhak): confirm verdict
 draft: false
 ---
 

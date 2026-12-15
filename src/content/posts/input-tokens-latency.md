@@ -10,6 +10,7 @@ articles:
     url: "https://platform.claude.com/cookbook/latency-optimization-latency-optimization"
     date: 2026-11-02
 topics: ["03-input-tokens-latency-contract-nli"]
+verdict: partly # TODO(yitzhak): confirm verdict
 draft: false
 ---
 
