@@ -11,6 +11,7 @@ articles:
     date: 2024-12-19
 topics: ["01-prompt-vs-workflow-claimsflow", "02-prompt-vs-workflow-contract-nli"]
 verdict: contradicted # TODO(yitzhak): confirm verdict
+keyResult: "One prompt 94% vs workflows 70–76% on the harder claims" # TODO(yitzhak): confirm
 draft: false
 ---
 

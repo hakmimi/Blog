@@ -13,7 +13,11 @@ type Props = {
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
-const { title, description, source, articles } = data;
+const { title, description, source, articles, keyResult } = data;
+// The card shows the summary's first sentence (the claim under test) so it fits in two lines;
+// the bold key result above it carries the finding. "1.20 s" is safe: a sentence ends at
+// [.!?] followed by a space and a capital letter.
+const claim = description.match(/^.*?[.!?](?=\s+[A-Z"'])/)?.[0] ?? description;
 ---
 
 <li class="border-border border-t py-5 first:border-t-0">
@@ -33,7 +37,8 @@ const { title, description, source, articles } = data;
     <VerdictPill verdict={data.verdict} />
     <PostMeta post={Astro.props} />
   </div>
-  <p class="text-muted-foreground mt-1.5 line-clamp-3 text-[0.95rem] leading-relaxed">{description}</p>
+  {keyResult && <p class="text-foreground mt-2 text-[0.95rem] leading-snug font-semibold">{keyResult}</p>}
+  <p class="text-muted-foreground mt-1.5 line-clamp-2 text-[0.95rem] leading-relaxed" title={description}>{claim}</p>
   <div class="mt-2">
     <ArticleInfo articles={articles} />
   </div>

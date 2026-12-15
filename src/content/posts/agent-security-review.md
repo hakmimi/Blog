@@ -11,6 +11,7 @@ articles:
     date: 2026-10-16
 topics: ["04-agent-security-review-agentdojo"]
 verdict: partly # TODO(yitzhak): confirm verdict
+keyResult: "The model caught 100% of bad sessions; the rules caught 63% of new attacks" # TODO(yitzhak): confirm
 draft: false
 ---
 

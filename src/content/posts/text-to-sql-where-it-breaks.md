@@ -11,6 +11,7 @@ articles:
     date: 2024-09-19
 topics: ["07-text-to-sql-where-it-breaks"]
 verdict: not-shown # TODO(yitzhak): confirm verdict
+keyResult: "3 of 4 wrong answers had every table they needed" # TODO(yitzhak): confirm
 draft: false
 ---
 

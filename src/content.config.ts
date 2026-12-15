@@ -19,6 +19,8 @@ const posts = defineCollection({
       lastRerun: z.coerce.date().optional(),
       // What the test found about the claim: holds | partly | not-shown | contradicted.
       verdict: z.enum(VERDICT_KEYS).optional(),
+      // One short line with the headline number, shown in bold on the card.
+      keyResult: z.string().optional(),
       title: z.string(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),

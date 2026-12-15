@@ -15,6 +15,7 @@ articles:
     date: 2024-04-02
 topics: ["06-text-to-sql-table-retrieval"]
 verdict: partly # TODO(yitzhak): confirm verdict
+keyResult: "Following foreign keys: 55% → 75% of questions got every table" # TODO(yitzhak): confirm
 draft: false
 ---
 

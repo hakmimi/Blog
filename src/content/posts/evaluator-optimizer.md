@@ -11,6 +11,7 @@ articles:
     date: 2024-12-19
 topics: ["05-evaluator-optimizer-text-to-sql"]
 verdict: contradicted # TODO(yitzhak): confirm verdict
+keyResult: "The grader said PASS to 87–94% of wrong queries" # TODO(yitzhak): confirm
 draft: false
 ---
 
