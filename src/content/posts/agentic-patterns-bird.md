@@ -22,6 +22,11 @@ Nothing was wrong with the plane. Its gust lock, the clamp that holds the contro
 
 The Army didn't decide it needed better pilots. The usual story is that it got a checklist instead: a short card that turns "remember to check" into a step you can't skip[^2]. The plane lost the competition, but the Army ordered more anyway. It became the B-17, and 12,731 were built.
 
+<figure>
+  <img src="/Blog/images/posts/b17-in-flight.jpg" alt="A silver B-17 bomber in flight against dark storm clouds" width="1280" height="853" loading="lazy" />
+  <figcaption>A B-17, the plane the Model 299 became, at an airshow in Midland, Texas, in 1997. Photo: <a href="https://commons.wikimedia.org/wiki/File:B-17_Flying_Fortress_-_Flickr_-_Triple-green.jpg">Thomas Vogt</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+</figure>
+
 <p class="pivot">My last experiment found an AI agent making the same mistake.</p>
 
 You've heard the advice: start with a fixed workflow, and only reach for a free agent when you have to. Safe Software's guide puts it plainly: "In most cases, an agentic workflow will provide better reliability and reproducibility than an AI agent"[^3]. I've read that line so many times that I stopped noticing it never comes with numbers. So I went and got some.
