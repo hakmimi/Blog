@@ -127,6 +127,25 @@
     @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
   }
 
+  /* ===== Callouts ===== */
+  /* `> [!limits]` boxes: amber, for what a test can't tell you. */
+  [data-callout="limits"] {
+    --rc-color-light: rgb(180, 83, 9);
+    --rc-color-dark: rgb(251, 191, 36);
+  }
+
+  /* The rehype-callouts theme switches to its dark colors under a `.dark` class; this site
+     marks dark mode with data-theme="dark" instead, so map it here for every callout type. */
+  html[data-theme="dark"] .callout {
+    mix-blend-mode: lighten;
+    background-color: rgb(
+      from var(--rc-color-dark, var(--rc-color-default)) r g b / 0.1
+    );
+  }
+  html[data-theme="dark"] .callout-title {
+    color: var(--rc-color-dark, var(--rc-color-default));
+  }
+
   /* ===== Charts ===== */
   /* scripts/make-charts.mjs draws them for light mode on a clear background. Inverting them
      here follows the site's own theme toggle, which a media query inside an <img> SVG can't;
