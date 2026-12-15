@@ -9,8 +9,6 @@ AI companies publish a lot of advice on how to build with LLMs, and most of it c
 
 **How I test:** public datasets, known answers, repeated runs, and cost and time measured next to accuracy. The code and every number are on GitHub. See [How I test](/Blog/how-i-test/).
 
-<!-- TODO(yitzhak): the "How I test" page arrives in task 3.1; until then the link above is a 404. -->
-
 **What I don't do:** I'm not paid by any of the companies I test, and I don't test claims I can't reproduce.
 
 <!-- TODO(yitzhak): confirm the "What I don't do" sentence is accurate. -->

@@ -8,6 +8,7 @@ export default {
     about: "About",
     archives: "Archives",
     timeline: "Timeline",
+    howITest: "How I test",
     search: "Search",
   },
   post: {
