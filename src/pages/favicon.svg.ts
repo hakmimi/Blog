@@ -3,7 +3,7 @@ import config from "@/config";
 
 // The browser-tab icon: the blog name's initials on the site's teal, built from the
 // config title, so it changes by itself when the blog gets its name.
-// First letters of the first and last word: "Blog" → "B", "Claim Check" → "CC", "Tested, Not Told" → "TT".
+// First letters of the first and last word: "AI & Other Variables" → "AV", "Claim Check" → "CC", "Tested, Not Told" → "TT".
 const initials = (title: string) => {
   const words = title.match(/\p{L}[\p{L}\p{N}'-]*/gu) ?? ["?"];
   const picked = words.length > 1 ? [words[0], words.at(-1)!] : [words[0]];
