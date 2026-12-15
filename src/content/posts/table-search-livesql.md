@@ -1,7 +1,7 @@
 ---
 title: "Where the light is"
 description: "LinkedIn's text-to-SQL searches for 20 tables and lets an LLM pick 7, and calls the list size worth tuning without giving a number. On 971 tables, showing the LLM 30 instead of 20 raised the questions that got every table from 55% to 63% on held-out databases. Hybrid keyword-plus-embedding search found less than embeddings alone, so I never paid to run it."
-pubDatetime: 2026-12-28T10:00:00+02:00
+pubDatetime: 2026-12-24T10:00:00+02:00
 tags: ["evals", "retrieval", "sql"]
 source: ["linkedin"]
 articles:
@@ -13,7 +13,7 @@ topics: ["12-table-search-livesql"]
 verdict: holds # TODO(yitzhak): confirm verdict
 keyResult: "Search 30 instead of 20: 55% → 63% of questions got every table" # TODO(yitzhak): confirm
 series: "text-to-sql"
-draft: true
+draft: false
 ---
 
 There's an old joke. A policeman finds a drunk man on his hands and knees under a streetlight, looking for his keys. The policeman helps for a while, finds nothing, and asks if he's sure he lost them here. "No," says the man. "I lost them in the park." So why look here? "Because this is where the light is."
@@ -21,6 +21,11 @@ There's an old joke. A policeman finds a drunk man on his hands and knees under 
 The joke goes back at least to the 1920s, and there's an older version where the folk hero Nasreddin hunts for a lost ring in his yard, because there's more light out there than in the house[^1]. Scientists borrowed it for a real habit: we look where it's easy to look, not where the answer is. One philosopher called it "the principle of the drunkard's search."
 
 It's a joke about people. But it describes some AI systems really well.
+
+<figure>
+  <img src="/Blog/images/posts/streetlights-fog.jpg" alt="A foggy street at night, where streetlights light up a parked car and a patch of road and leave the rest in darkness" width="1280" height="854" loading="lazy" />
+  <figcaption>Light where the lamps are, darkness everywhere else. Photo: <a href="https://commons.wikimedia.org/wiki/File:Street_parking_at_night_in_fog_with_illuminated_lampposts_creating_a_mysterious_atmosphere.jpg">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
+</figure>
 
 <p class="pivot">My table search had been looking under the streetlight.</p>
 

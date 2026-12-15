@@ -1,22 +1,18 @@
 ---
 title: "First or last?"
 description: "Anthropic says to put the question after long documents, for up to 30% better answers. OpenAI's GPT-4.1 guide says to put instructions above them. I moved only the question in 5-NDA prompts. On held-out contracts: 80.9% with it first, 80.7% with it last, a tie. What did matter was where the documents sat: one layout was 4–5 times cheaper."
-pubDatetime: 2027-01-11T10:00:00+02:00
+pubDatetime: 2026-12-31T10:00:00+02:00
 tags: ["long-context", "prompting", "evals"]
 source: ["anthropic"]
 articles:
   - publisher: "Anthropic"
     title: "Prompting best practices: long context prompting"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    date: 2026-12-01 # TODO(yitzhak): the docs page has no date; set the date you read it
-  - publisher: "OpenAI"
-    title: "GPT-4.1 Prompting Guide"
-    url: "https://cookbook.openai.com/examples/gpt4-1_prompting_guide"
-    date: 2025-04-14 # TODO(yitzhak): confirm the guide's date
+    date: 2026-12-15 # docs page with no date: the day it was read
 topics: ["14-question-position-contract-nli"]
 verdict: not-shown # TODO(yitzhak): confirm verdict
 keyResult: "Question first 80.9% vs last 80.7%: a tie" # TODO(yitzhak): confirm
-draft: true
+draft: false
 ---
 
 In the 1880s, the German psychologist Hermann Ebbinghaus ran memory experiments on the most convenient subject he had: himself. Among the things he noticed was a pattern you've probably felt too. Give someone a list to remember, and they'll do best on the first few items and the last few. The middle is where things get lost[^1].
@@ -24,6 +20,11 @@ In the 1880s, the German psychologist Hermann Ebbinghaus ran memory experiments 
 Psychologists call it the serial-position effect. Remembering the start better is the primacy effect. Remembering the end better is the recency effect. Both are real, and both have been measured many times since.
 
 I thought of Ebbinghaus because of two prompting guides I trust. They both say position matters. They just point at different ends.
+
+<figure>
+  <img src="/Blog/images/posts/hermann-ebbinghaus.jpg" alt="A black-and-white portrait of Hermann Ebbinghaus, a bearded man with a pince-nez" width="775" height="640" loading="lazy" />
+  <figcaption>Hermann Ebbinghaus. Photo: unknown author, <a href="https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg">public domain</a>.</figcaption>
+</figure>
 
 <p class="pivot">One says put the question first. The other says last. I tried both.</p>
 

@@ -8,12 +8,12 @@ articles:
   - publisher: "Anthropic"
     title: "Building effective agents"
     url: "https://www.anthropic.com/engineering/building-effective-agents"
-    date: 2024-12-19 # TODO(yitzhak): confirm the article date
+    date: 2024-12-19
 topics: ["11-poka-yoke-agent-bird"]
 verdict: holds # TODO(yitzhak): confirm verdict
 keyResult: "Checked answer tool: 55% → 67% on new databases" # TODO(yitzhak): confirm
 series: "text-to-sql"
-draft: true
+draft: false
 ---
 
 In the 1960s, a Japanese engineer named Shigeo Shingo looked at a line where workers put together a small switch. Every so often a worker forgot to put a spring under one of the buttons, and the switch was faulty[^1].
@@ -23,6 +23,11 @@ The obvious fix is to tell people to be more careful. Shingo didn't do that. He 
 Nobody got more careful. The mistake just got hard to miss.
 
 Shingo called this kind of fix _baka-yoke_, "fool-proofing". The name was later softened to _poka-yoke_, "mistake-proofing", which is a lot kinder to the person on the line. It became part of how Toyota builds cars.
+
+<figure>
+  <img src="/Blog/images/posts/vw-assembly-line-1960.jpg" alt="Car bodies hanging from an overhead line above a 1960 Volkswagen assembly line, with workers fitting them to chassis" width="1050" height="705" loading="lazy" />
+  <figcaption>A car assembly line in 1960, at Volkswagen in Wolfsburg. Photo: <a href="https://commons.wikimedia.org/wiki/File:Volkswagen_Assembly_Line_in_Wolfsburg_(1960).jpg">Roger Wollstadt</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</figcaption>
+</figure>
 
 <p class="pivot">My last agent needed a dish, not a lecture.</p>
 

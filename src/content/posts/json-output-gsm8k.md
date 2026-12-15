@@ -1,21 +1,17 @@
 ---
 title: "109 years old"
 description: "A 2024 paper found that asking a model for JSON made it worse at reasoning. On GSM8K math with a current model, a strict reader agreed: 52% right in free text, 36% with a strict JSON schema. A lenient reader gave 93% for all three formats. The JSON was always valid. The model just wrote \"109 years old\" where the key said 109."
-pubDatetime: 2027-01-25T10:00:00+02:00
+pubDatetime: 2027-01-07T10:00:00+02:00
 tags: ["structured-output", "evals"]
 articles:
   - publisher: "Tam et al. (arXiv)"
     title: "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models"
     url: "https://arxiv.org/abs/2408.02442"
     date: 2024-08-05
-  - publisher: ".txt"
-    title: "Say What You Mean"
-    url: "https://blog.dottxt.ai/say-what-you-mean.html"
-    date: 2024-11-01 # TODO(yitzhak): the post's date isn't pinned yet; set it
 topics: ["16-json-output-gsm8k"]
 verdict: not-shown # TODO(yitzhak): confirm verdict
 keyResult: "Lenient reader: 93% in free text, JSON and strict schema" # TODO(yitzhak): confirm
-draft: true
+draft: false
 ---
 
 On 23 September 1999, NASA's Mars Climate Orbiter fired its engine to swing into orbit around Mars, and was never heard from again[^1].
@@ -25,6 +21,11 @@ The investigation found the cause in a piece of ground software. One program, bu
 The math in both programs was fine. The numbers were fine. What broke was the agreement about what a number means when it's handed from one program to the next.
 
 NASA's associate administrator for space science put it bluntly: "The problem here was not the error." The problem was that NASA's checks didn't catch it.
+
+<figure>
+  <img src="/Blog/images/posts/mars-climate-orbiter.jpg" alt="An artist's painting of the Mars Climate Orbiter, a box-shaped spacecraft with one long solar panel, above the orange surface of Mars" width="1280" height="965" loading="lazy" />
+  <figcaption>An artist's view of the Mars Climate Orbiter at Mars, the arrival it never made. Image: <a href="https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_-_artist_depiction_-_climate-orbiter-browse.jpg">NASA/JPL</a>, public domain.</figcaption>
+</figure>
 
 <p class="pivot">My model got the math right too. It was the handover that failed.</p>
 

@@ -1,18 +1,18 @@
 ---
 title: "The line that stopped working"
 description: "OpenAI's reasoning guide says models that already reason don't need \"think step by step\". On 60 new BIRD text-to-SQL questions, the plain prompt got 59.9% right, step by step 58.2%, and three worked examples 59.9%: a tie. The model already thought about 180–220 hidden tokens per answer, and the line barely changed that."
-pubDatetime: 2027-01-18T10:00:00+02:00
+pubDatetime: 2027-01-04T10:00:00+02:00
 tags: ["prompting", "sql", "evals"]
 articles:
   - publisher: "OpenAI"
     title: "Reasoning best practices"
     url: "https://developers.openai.com/api/docs/guides/reasoning-best-practices"
-    date: 2026-12-01 # TODO(yitzhak): the docs page has no date; set the date you read it
+    date: 2026-12-15 # docs page with no date: the day it was read
 topics: ["15-step-by-step-reasoning-bird"]
 verdict: holds # TODO(yitzhak): confirm verdict
 keyResult: "Plain 59.9% vs step by step 58.2%: a tie" # TODO(yitzhak): confirm
 series: "text-to-sql"
-draft: true
+draft: false
 ---
 
 In May 2022, a team of researchers posted a paper with a very small idea in it. Before a language model answered a question, they added five words: "Let's think step by step."[^1]
@@ -22,6 +22,11 @@ That was it. No training, no examples. On a set of simple math word problems, on
 Those five words travelled far. "Think step by step" became the kind of line you add without thinking, because it can't hurt.
 
 Then the models changed. The newer ones, often called reasoning models, think before they answer on their own, in hidden tokens you pay for but don't see. And OpenAI's guide for these models now says to leave the line out.
+
+<figure>
+  <img src="/Blog/images/posts/blackboard-thies.jpg" alt="A school blackboard covered in handwritten equations, worked line by line" width="1280" height="960" loading="lazy" />
+  <figcaption>Working it out, one line at a time: a blackboard in Thiès, Senegal, in 2014. Photo: <a href="https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg">GastelEtzwane</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+</figure>
 
 <p class="pivot">The most famous line in prompting might do nothing now. I wanted to see it do nothing.</p>
 

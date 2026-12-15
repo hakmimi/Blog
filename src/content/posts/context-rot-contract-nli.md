@@ -1,17 +1,17 @@
 ---
 title: "Say its name"
 description: "Chroma's Context Rot report says models get worse as the input grows, even on simple tasks. I asked about one NDA alone, then buried it among up to 29 other NDAs, about 80,000 tokens. On held-out contracts the model got 80% right at every size and never cited the wrong NDA. The cost went up about 12 times; the answers didn't get worse."
-pubDatetime: 2027-01-04T10:00:00+02:00
+pubDatetime: 2026-12-28T10:00:00+02:00
 tags: ["long-context", "evals"]
 articles:
   - publisher: "Chroma"
     title: "Context Rot: How Increasing Input Tokens Impacts LLM Performance"
     url: "https://www.trychroma.com/research/context-rot"
-    date: 2025-07-01 # TODO(yitzhak): the report is from July 2025; confirm the exact day
+    date: 2025-07-14
 topics: ["13-context-rot-contract-nli"]
 verdict: not-shown # TODO(yitzhak): confirm verdict
 keyResult: "80% right with 1 NDA or 30, zero wrong-NDA citations" # TODO(yitzhak): confirm
-draft: true
+draft: false
 ---
 
 In 1953, a scientist named Colin Cherry gave a name to a problem everybody already knew. You're at a party. Ten conversations are going on around you, all at the same volume. And yet you can follow the one you're in. He called it "the cocktail party problem"[^1].
@@ -21,6 +21,11 @@ Cherry tested it with two voices at once, and later with headphones that played 
 A few years later, in 1959, Neville Moray found the exception. Almost nothing got through from the ignored ear, except things that mattered to the listener. People could pick out their own name.
 
 That's the bit I keep thinking about. Your brain doesn't stop listening to the other conversations. It just knows what it's listening for.
+
+<figure>
+  <img src="/Blog/images/posts/cocktail-party-1961.jpg" alt="A black-and-white photo of guests talking in small groups at a 1961 cocktail party" width="1280" height="876" loading="lazy" />
+  <figcaption>A cocktail party at the Imperial Hotel in Tokyo, 13 March 1961. Photo: <a href="https://commons.wikimedia.org/wiki/File:Cocktail_Party_At_The_Imperial_Hotel_March_13,_1961_(Tokyo,_Japan)_(496610682).jpg">takomabibelot</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
+</figure>
 
 <p class="pivot">I buried a contract in a pile of 29 others, and gave the model its name.</p>
 
