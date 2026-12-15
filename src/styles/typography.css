@@ -105,6 +105,11 @@
       @apply border-s-accent/80 wrap-break-word opacity-80;
     }
 
+    /* A one-line turn in a post, e.g. from a story to the experiment: <p class="pivot">…</p> */
+    .pivot {
+      @apply text-accent border-border my-10 border-y py-6 text-center text-xl font-semibold sm:text-2xl;
+    }
+
     details:not(.callout) {
       @apply text-foreground inline-block cursor-pointer select-none [&_p]:hidden [&_ul]:my-0!;
     }
