@@ -20,6 +20,7 @@ import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import PostToc from "./_components/PostToc.astro";
 import config from "@/config";
+import { profile } from "@/astro-paper.config";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -166,6 +167,15 @@ const ogImage = ogImageUrl
         <Content />
       </article>
     </div>
+
+    <p class="text-muted-foreground mt-8 text-[0.95rem]" data-pagefind-ignore>
+      Know a claim that should be tested?{" "}
+      <a
+        href={`${profile.labRepo}/issues/new`}
+        class="text-accent font-semibold underline decoration-dashed underline-offset-4"
+        >Suggest one</a
+      >.
+    </p>
 
     <hr class="my-8 border-dashed" />
 
