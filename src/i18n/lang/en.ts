@@ -42,22 +42,22 @@ export default {
   },
   pages: {
     tagTitle: "Tag",
-    tagDesc: "All the articles with the tag",
+    tagDesc: "All the posts with the tag",
 
     tagsTitle: "Tags",
     tagsDesc: "All the tags used in posts.",
 
     postsTitle: "Posts",
-    postsDesc: "All the articles I've posted.",
+    postsDesc: "Every claim I've tested, newest first.",
 
     archivesTitle: "Archives",
-    archivesDesc: "All the articles I've archived.",
+    archivesDesc: "Every post, by the month it came out.",
 
     timelineTitle: "Timeline",
     timelineDesc: "Every post, placed by when the article it evaluates came out. The post date is when I evaluated it.",
 
     searchTitle: "Search",
-    searchDesc: "Search any article ...",
+    searchDesc: "Search any post ...",
   },
   a11y: {
     skipToContent: "Skip to content",

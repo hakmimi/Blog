@@ -8,7 +8,13 @@ export const SERIES = {
     title: "Text-to-SQL, tested",
     // TODO(yitzhak): write the two-sentence intro in your own words; this is a draft.
     intro:
-      "Three posts on one question: where does a text-to-SQL bot actually go wrong? Each takes a claim from a company that built one and tests it on public questions with known answers.",
+      "One question, asked from several sides: where does a text-to-SQL bot actually go wrong? Each post takes a claim from a company that built one, or a guide on how to, and tests it on public questions with known answers.",
+  },
+  "long-context": {
+    title: "Long documents, tested",
+    // TODO(yitzhak): write the intro in your own words; this is a draft.
+    intro:
+      "What happens when you hand a model a lot of text: does it slow down, lose its place, or care where you put the question? Each post tests one piece of advice on real contracts with lawyer-written answers.",
   },
 } as const;
 
