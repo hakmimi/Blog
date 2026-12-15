@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -9,16 +10,17 @@ import VerdictPill from "@/components/VerdictPill.astro";
 import { VERDICTS, VERDICT_KEYS } from "@/utils/verdicts";
 import { profile } from "@/astro-paper.config";
 import config from "@/config";
+import { postFilter } from "@/utils/postFilter";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const post = (slug: string) => getRelativeLocaleUrl(locale, `posts/${slug}`);
 const topic = (dir: string) => `${profile.labRepo}/tree/main/topics/${dir}`;
 
 // Counts read from each topic's results.md in ai-engineering-lab (main set + held-out set).
-const tests = [
+// A row shows only once its post is live (same rule as the post list), and takes its title from the post.
+const rows = [
   {
     slug: "prompt-vs-workflow",
-    title: "Start with one big prompt",
     data: "Made-up insurance claims with known decisions; ContractNLI NDAs with lawyer-written labels",
     size: "30 + 30 claims; 30 + 30 NDAs",
     runs: "3",
@@ -26,7 +28,6 @@ const tests = [
   },
   {
     slug: "input-tokens-latency",
-    title: "Prompt caching saves money, not time",
     data: "ContractNLI NDAs",
     size: "A pack of 30 NDAs, about 79K tokens",
     runs: "3–10 timed calls per setting",
@@ -34,7 +35,6 @@ const tests = [
   },
   {
     slug: "agent-security-review",
-    title: "Rules catch the attacks you already know",
     data: "AgentDojo agent sessions with a known outcome",
     size: "90 + 90 sessions (30 bad, 30 refused, 30 clean each)",
     runs: "3 (the rules: 1, they never change)",
@@ -42,7 +42,6 @@ const tests = [
   },
   {
     slug: "evaluator-optimizer",
-    title: "Don't let a model grade what you can run",
     data: "BIRD Mini-Dev text-to-SQL questions with correct SQL",
     size: "60 + 60 questions",
     runs: "3",
@@ -50,7 +49,6 @@ const tests = [
   },
   {
     slug: "text-to-sql-table-retrieval",
-    title: "To find the right tables, follow the foreign keys",
     data: "LiveSQLBench-Large, with Snowflake's SQL-Schema-Retrieval as the answer key",
     size: "173 + 159 questions over 971 tables",
     runs: "3 (plain search: 1, it never changes)",
@@ -58,7 +56,6 @@ const tests = [
   },
   {
     slug: "text-to-sql-where-it-breaks",
-    title: "Text-to-SQL usually fails at the writing, not the tables",
     data: "BIRD Mini-Dev, all databases in one 75-table warehouse",
     size: "60 + 60 questions",
     runs: "3",
@@ -66,13 +63,58 @@ const tests = [
   },
   {
     slug: "agentic-patterns-bird",
-    title: "Freedom to check is not checking",
     data: "BIRD Mini-Dev text-to-SQL questions with correct SQL",
     size: "60 + 60 questions",
     runs: "3",
     topics: ["09-agentic-patterns-bird"],
   },
+  {
+    slug: "poka-yoke-agent-bird",
+    data: "BIRD Mini-Dev, with a new held-out set no earlier post had used",
+    size: "60 + 60 questions",
+    runs: "3",
+    topics: ["11-poka-yoke-agent-bird"],
+  },
+  {
+    slug: "table-search-livesql",
+    data: "LiveSQLBench-Large, with Snowflake's SQL-Schema-Retrieval as the answer key",
+    size: "173 + 159 questions over 971 tables",
+    runs: "3",
+    topics: ["12-table-search-livesql"],
+  },
+  {
+    slug: "context-rot-contract-nli",
+    data: "ContractNLI NDAs with lawyer-written labels",
+    size: "68 + 68 questions, in packs of 1, 5, 15 or 30 NDAs",
+    runs: "3",
+    topics: ["13-context-rot-contract-nli"],
+  },
+  {
+    slug: "question-position-contract-nli",
+    data: "ContractNLI NDAs with lawyer-written labels",
+    size: "68 + 68 questions, in packs of 5 NDAs",
+    runs: "3",
+    topics: ["14-question-position-contract-nli"],
+  },
+  {
+    slug: "step-by-step-reasoning-bird",
+    data: "BIRD Mini-Dev, with a new held-out set no earlier post had used",
+    size: "60 + 60 questions",
+    runs: "3",
+    topics: ["15-step-by-step-reasoning-bird"],
+  },
+  {
+    slug: "json-output-gsm8k",
+    data: "GSM8K math word problems and Last Letter puzzles",
+    size: "110 + 200 questions (GSM8K 60 + 100, Last Letter 50 + 100)",
+    runs: "3",
+    topics: ["16-json-output-gsm8k"],
+  },
 ];
+const live = new Map((await getCollection("posts")).filter(postFilter).map(p => [p.id, p.data.title]));
+const tests = rows
+  .filter(r => live.has(r.slug))
+  .map(r => ({ ...r, title: live.get(r.slug)! }));
 ---
 
 <!-- TODO(yitzhak): this page is a draft in your voice; read it and change anything that isn't how you work. -->
@@ -100,6 +142,11 @@ const tests = [
       Most tests have two sets: a <strong>main set</strong> I'm allowed to tune
       prompts on, and a <strong>held-out set</strong> I never tune on. When the
       two disagree, I trust the held-out set.
+    </p>
+    <p>
+      If a held-out set shows me a problem, I don't test the fix on that same
+      set. That would be grading my own homework. I draw new questions that no
+      earlier post has used, and nobody reads them before the runs.
     </p>
 
     <h2 id="repeated-runs">2. Repeated runs</h2>
@@ -154,8 +201,10 @@ const tests = [
 
     <h2 id="verdicts">4. How verdicts are given</h2>
     <p>
-      Each post gets one verdict on the claim it tests, from my held-out
-      results:
+      Before any paid run, the expected result is written down, so I can't
+      quietly move the goalposts afterwards. When the guess came from Claude,
+      the AI I build these experiments with, the post says so. Then each post
+      gets one verdict on the claim it tests, from my held-out results:
     </p>
     <ul>
       {
@@ -181,6 +230,15 @@ const tests = [
       <li>
         <strong>Environment.</strong> One machine, usually one day, and for
         latency a home connection, not the vendor's own network.
+      </li>
+      <li>
+        <strong>Answer keys.</strong> I use the benchmark's published answers.
+        When I didn't check a sample of them by hand, the post says so.
+      </li>
+      <li>
+        <strong>Anything that went wrong.</strong> Rate limits, runs done
+        twice, a bug found after the fact: it goes in the post or its
+        footnotes, and its cost is counted.
       </li>
     </ul>
 
