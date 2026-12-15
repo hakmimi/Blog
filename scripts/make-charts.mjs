@@ -276,7 +276,7 @@ function svgFor(chart, panels) {
   y += 12;
   for (const p of panels) {
     y += 26;
-    const heading = p.heading ? `${p.heading} · ${p.section}` : p.section;
+    const heading = p.heading && !p.section.startsWith(p.heading) ? `${p.heading} · ${p.section}` : p.section;
     parts.push(`<text x="0" y="${y}" font-size="13.5" font-weight="600" fill="${C.muted}">${esc(heading)}</text>`);
     y += 12;
     const max = p.scale === "percent" ? 100 : Math.max(...p.bars.map(b => b.value)) * 1.1;

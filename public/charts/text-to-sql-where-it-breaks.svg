@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" width="720" height="334" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Answers right: handing over the right tables barely helps">
 <title>Answers right: handing over the right tables barely helps</title>
 <text x="0" y="30" font-size="19" font-weight="700" fill="#0f172a">Answers right: handing over the right tables barely helps</text>
-<text x="0" y="68" font-size="13.5" font-weight="600" fill="#64748b">Main set · Main set (60 questions, 6 databases)</text>
+<text x="0" y="68" font-size="13.5" font-weight="600" fill="#64748b">Main set (60 questions, 6 databases)</text>
 <text x="290" y="100" font-size="14" text-anchor="end" fill="#0f172a">Writer sees the whole database</text>
 <rect x="300" y="86" width="350" height="18" rx="3" fill="#f1f5f9"/>
 <rect x="300" y="86" width="182.0" height="18" rx="3" fill="#94a3b8"/>
@@ -14,7 +14,7 @@
 <rect x="300" y="146" width="350" height="18" rx="3" fill="#f1f5f9"/>
 <rect x="300" y="146" width="185.5" height="18" rx="3" fill="#94a3b8"/>
 <text x="493.5" y="160" font-size="14" font-weight="400" fill="#0f172a">53%</text>
-<text x="0" y="196" font-size="13.5" font-weight="600" fill="#64748b">Held-out set · Held-out set (60 questions, 5 other databases)</text>
+<text x="0" y="196" font-size="13.5" font-weight="600" fill="#64748b">Held-out set (60 questions, 5 other databases)</text>
 <text x="290" y="228" font-size="14" text-anchor="end" fill="#0f172a">Writer sees the whole database</text>
 <rect x="300" y="214" width="350" height="18" rx="3" fill="#f1f5f9"/>
 <rect x="300" y="214" width="196.0" height="18" rx="3" fill="#94a3b8"/>
