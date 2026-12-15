@@ -6,14 +6,14 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
-import { getPostsByArticleDate } from "@/utils/getPostsByArticleDate";
+import { getPostsByPubDate } from "@/utils/getPostsByPubDate";
 import { SOURCES, type SourceKey } from "@/utils/sources";
 import config from "@/config";
 import { profile } from "@/astro-paper.config";
 import { getAssetPath } from "@/utils/withBase";
 
 const locale = Astro.currentLocale ?? config.site.lang;
-const posts = getPostsByArticleDate(await getCollection("posts"));
+const posts = getPostsByPubDate(await getCollection("posts"));
 const homePath = getRelativeLocaleUrl(locale, "");
 
 // How many posts test each company's articles, most first.

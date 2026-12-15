@@ -11,8 +11,11 @@ const posts = defineCollection({
   schema: ({ image }) =>
     z.object({
       author: z.string().default(config.site.author),
+      // When I published the post. The source article's date lives in `articles[].date`.
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
+      // When the experiment was last re-run; shown as "Re-run <date>" when set.
+      lastRerun: z.coerce.date().optional(),
       title: z.string(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
