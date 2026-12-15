@@ -22,33 +22,35 @@ Nothing was wrong with the plane. Its gust lock, the clamp that holds the contro
 
 The Army didn't decide it needed better pilots. The usual story is that it got a checklist instead: a short card that turns "remember to check" into a step you can't skip[^2]. The plane lost the competition, but the Army ordered more anyway. It became the B-17, and 12,731 were built.
 
-My last experiment found an AI agent making the same kind of mistake.
+My last experiment found an AI agent making the same mistake.
 
-"Start with a workflow, use a free agent only when you must." I've read that advice so many times that I'd stopped asking for the proof. Safe Software's guide says it plainly: "In most cases, an agentic workflow will provide better reliability and reproducibility than an AI agent"[^3]. It shows no numbers, so I built its five patterns, from a single call to an evaluator-optimizer loop, and a free agent with tools, and ran them all on the same 120 text-to-SQL questions as in my [grader post](/Blog/posts/evaluator-optimizer/)[^4]. The agent got three tools: describe a database, run a SQL query, and answer. It could take up to 10 steps.
+You've heard the advice: start with a fixed workflow, and only reach for a free agent when you have to. Safe Software's guide puts it plainly: "In most cases, an agentic workflow will provide better reliability and reproducibility than an AI agent"[^3]. I've read that line so many times that I stopped noticing it never comes with numbers. So I went and got some.
 
-The workflows won. On the held-out questions, the ones I ran once without changing anything, every workflow got 57–61% right and the agent got 45%. One question is worth about 1.7 points, and repeat runs moved by up to 7, so a 12–16 point gap is real. The agent was also the least steady. The evaluator-optimizer gave the same answer in all three runs on 92% of held-out questions, the agent on about 61%. The guide was right, on both counts.
+I built the guide's five patterns, from a single prompt up to a loop where one model grades another's work. Then I built a free agent and gave it three tools: look at a database, run a SQL query, and give an answer. Everyone got the same 120 questions from my [grader post](/Blog/posts/evaluator-optimizer/)[^4].
+
+The guide was right. On questions none of them had seen before, every workflow got 57 to 61% right. The agent got 45%. That's too big a gap to be luck[^5]. The agent was also the least steady: ask it the same question three times, and you often got different answers. A system that's right half the time, but a different half each run, is very hard to trust or fix.
 
 ![Bar chart of held-out results: every workflow got 57–61% right against the free agent's 45%, and gave the same answer in all 3 runs 78–92% of the time against its 61%.](/Blog/charts/agentic-patterns-bird.svg)
 
-But the agent didn't lose because it was dumb. It had a way to check its work, and it almost never used it.
+But the agent didn't lose because it was dumb. It lost because it had a way to check its work, and it almost never used it.
 
 ## One error, 35 times
 
-When I looked at why the agent lost, it was mostly one thing. The table list it started from shows names like `superhero.superhero`, meaning "the superhero table in the superhero database". That's a label, not something SQLite understands. On the held-out set, 35 of the agent's final queries used that form and failed with "no such table".
+Most of the agent's failures were the same failure. The table list it started from shows names like `superhero.superhero`, meaning "the superhero table in the superhero database". That's a label for humans, not something the database understands. The agent copied it into its queries anyway, and 35 of its answers broke with "no such table".
 
-That was the agent's gust lock. It had a tool that would have shown the error in a second. It answered 77% of held-out questions straight away, without a single check. Only 3% of its answers came after a test query. It used 1.4 steps on average, out of the 10 it was allowed. And of the 35 answers that failed on table names, it had run none before answering.
+That was the agent's gust lock. Running the query would have shown the error in a second. The agent was allowed ten steps and used fewer than two on average. Three times out of four it answered straight away, without testing anything. Of the 35 broken answers, it had tested none[^6].
 
-I re-ran the agent's stored queries offline with those names allowed. 29 of the 35 would have been right, and the agent would have scored 61%, level with the workflows[^5]. That what-if isn't the result. The result is 45%. But it shows where the gap came from.
+To see what this one mistake cost, I re-ran the agent's saved queries with those table names fixed. 29 of the 35 came back right. That would have put the agent level with the workflows. That's a what-if, not the score. The score is 45%. But it shows where the gap came from.
 
 ## The structure was the checklist
 
-No workflow made this mistake, and not because they were smarter. The router only names a database, and the writer only sees real `CREATE TABLE` text, so there was never a fake table name to copy. Their structure didn't leave room for the error, the way a checklist doesn't leave room to skip the controls. The agent had more freedom, and that included the freedom to be careless.
+None of the workflows made this mistake, and not because they were smarter. One step picked the database, and the next one saw the real table definitions. There was never a fake name lying around to copy. The workflow left no room for the error, the same way a checklist leaves no room to skip the controls. The agent had more freedom, and that included the freedom to be careless.
 
-**Freedom to check is not checking.** It's tempting to treat a tool as a safety net: give the agent a way to test its work, and it will. Mostly, it won't. If you build an agent, measure what it actually does with its tools, not just its final answer.
+**Freedom to check is not checking.** It's tempting to think of a tool as a safety net: give the agent a way to test its work, and it will. Mostly, it won't. If you build an agent, don't just grade its final answers. Watch what it actually does with its tools.
 
-The patterns themselves barely fired: the plain single prompt did as well as any of them, because a pattern only helps if the failure it fixes shows up in your data. And the guide's claim that agents are slower didn't hold, for the same reason. The agent rarely took a second step, so at about 5 seconds a question it was one of the fastest[^6].
+The guide also warns that agents are slow. Mine was one of the fastest, for the same reason it was wrong: it hardly ever took a second step[^7]. And the fancy patterns didn't buy much: the plain single prompt did as well as any of them.
 
-So I'd measure "the same answer twice" on its own, next to accuracy. A system that's right 55% of the time, but differently each run, is very hard to trust or debug. The Army didn't fix the Model 299 by finding better pilots, and I wouldn't fix this agent by finding a better model. If I built it again, I'd start where the Army did: make running the query a step it can't skip, then measure whether that closes the gap. The headline gap in this whole experiment came down to one error message, repeated 35 times.
+The Army didn't fix the Model 299 by finding better pilots, and I wouldn't fix this agent by finding a better model. If I built it again, I'd start where the Army did: make running the query a step the agent can't skip. I haven't tested that yet. But the biggest gap in this whole experiment came down to one error message, repeated 35 times.
 
 _The full write-up, with every table, the code and the tests, is in the [lab repo](https://github.com/hakmimi/ai-engineering-lab/tree/main/topics/09-agentic-patterns-bird)._
 
@@ -56,10 +58,12 @@ _The full write-up, with every table, the code and the tests, is in the [lab rep
 
 [^2]: "The usual story" because it's disputed. Wikipedia's [Checklist](https://en.wikipedia.org/wiki/Checklist) article calls the link widely accepted, but notes the word is far older and that the story's fame may owe a lot to Atul Gawande's _The Checklist Manifesto_.
 
-[^3]: Safe Software's [AI Agentic Workflows: Tutorial & Best Practices](https://fme.safe.com/guides/ai-agent-architecture/ai-agentic-workflows/), with partial LangGraph code. It also says agents "generally increase the latency" and use more tokens.
+[^3]: Safe Software's [AI Agentic Workflows: Tutorial & Best Practices](https://fme.safe.com/guides/ai-agent-architecture/ai-agentic-workflows/). It also says agents "generally increase the latency" and use more tokens.
 
-[^4]: [BIRD](https://bird-bench.github.io/) Mini-Dev (Li et al.), CC BY-SA 4.0: 60 main-set questions on 6 databases, where I wrote the prompts, and 60 held-out questions on 5 other databases, run once with nothing changed. All 11 sat in one warehouse, so every system first had to find the right one. Every role is `gpt-6-luna`. The agent calls tools by writing tags, not with native function calling. The whole topic cost about $1.
+[^4]: [BIRD](https://bird-bench.github.io/) Mini-Dev (Li et al.), CC BY-SA 4.0: 60 main-set questions on 6 databases, where I wrote the prompts, and 60 held-out questions on 5 other databases, run once with nothing changed. All 11 sat in one warehouse, so every system first had to find the right one. Every role is `gpt-6-luna`. The agent could take up to 10 steps.
 
-[^5]: Same answer in all three runs would have gone from 61% to 83%. The trap is partly my setup: the agent got the `database.table` list so it would start equal with the router. I didn't fix the prompt and run again, since that would be tuning on the held-out set.
+[^5]: One question is worth about 1.7 points, and repeat runs moved by up to 7, so a 12–16 point gap is real. Same answer in all three runs: 92% of held-out questions for the evaluator-optimizer, about 61% for the agent.
 
-[^6]: On the main set, where I wrote the prompts, the workflows got 51–55% and the agent 49%, mostly noise.
+[^6]: 77% of held-out answers came with no check at all, only 3% came after a test query, and the agent used 1.4 steps on average. With the table names allowed, it would have scored 61%, and "same answer in all three runs" would have gone from 61% to 83%. The trap is partly my setup: the agent got the `database.table` list so it would start equal with the router. I didn't fix the prompt and run again, since that would be tuning on the held-out set.
+
+[^7]: About 5 seconds a question. On the main set, where I wrote the prompts, the workflows got 51–55% and the agent 49%, mostly noise.
