@@ -6,6 +6,7 @@ export interface UIStrings {
     about: string;
     archives: string;
     timeline: string;
+    howITest: string;
     search: string;
   };
   post: {

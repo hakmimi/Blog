@@ -3,6 +3,8 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
 import { SOURCE_KEYS } from "@/utils/sources";
+import { VERDICT_KEYS } from "@/utils/verdicts";
+import { SERIES_KEYS } from "@/utils/series";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -11,8 +13,17 @@ const posts = defineCollection({
   schema: ({ image }) =>
     z.object({
       author: z.string().default(config.site.author),
+      // When I published the post. The source article's date lives in `articles[].date`.
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
+      // When the experiment was last re-run; shown as "Re-run <date>" when set.
+      lastRerun: z.coerce.date().optional(),
+      // What the test found about the claim: holds | partly | not-shown | contradicted.
+      verdict: z.enum(VERDICT_KEYS).optional(),
+      // One short line with the headline number, shown in bold on the card.
+      keyResult: z.string().optional(),
+      // A series the post is part of, from src/utils/series.ts; parts are ordered by pubDatetime.
+      series: z.enum(SERIES_KEYS).optional(),
       title: z.string(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),

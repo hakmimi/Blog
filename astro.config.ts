@@ -57,7 +57,19 @@ export default defineConfig({
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeInlineToc,
-        rehypeCallouts,
+        [
+          rehypeCallouts,
+          {
+            // `> [!limits]` in a post: the "Limits" box (styled in src/styles/typography.css).
+            callouts: {
+              limits: {
+                title: "Limits",
+                indicator:
+                  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+              },
+            },
+          },
+        ],
         rehypeTableWrapper,
       ],
     }),

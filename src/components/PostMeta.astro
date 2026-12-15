@@ -1,0 +1,52 @@
+---
+// "Published 4 Nov 2026 · 2 min read", plus "· Re-run <date>" when the experiment was re-run.
+// Used on cards and under each post title.
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import type { CollectionEntry } from "astro:content";
+import config from "@/config";
+import { resolveTimezone } from "@/utils/resolveTimezone";
+import { readingMinutes } from "@/utils/readingTime";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+type Props = {
+  post: CollectionEntry<"posts">;
+  size?: "sm" | "lg";
+  class?: string;
+};
+
+const { post, size = "sm", class: className } = Astro.props;
+const { pubDatetime, lastRerun, timezone: postTz } = post.data;
+const tz = resolveTimezone(postTz ?? config.site.timezone);
+const day = (d: Date) => dayjs(d).tz(tz);
+const minutes = readingMinutes(post.body);
+---
+
+<p
+  class:list={[
+    "text-muted-foreground text-sm",
+    { "sm:text-base": size === "lg" },
+    className,
+  ]}
+>
+  <span>Published </span><time datetime={day(pubDatetime).toISOString()}
+    >{day(pubDatetime).format("D MMM YYYY")}</time
+  >
+  <span aria-hidden="true"> · </span><span>{minutes} min read</span>
+  {
+    lastRerun && (
+      <>
+        <span aria-hidden="true"> · </span>
+        <span>
+          Re-run{" "}
+          <time datetime={day(lastRerun).toISOString()}>
+            {day(lastRerun).format("D MMM YYYY")}
+          </time>
+        </span>
+      </>
+    )
+  }
+</p>

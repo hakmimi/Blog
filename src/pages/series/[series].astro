@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import {
+  SERIES,
+  SERIES_KEYS,
+  getSeriesPosts,
+  type SeriesKey,
+} from "@/utils/series";
+import config from "@/config";
+
+export function getStaticPaths() {
+  return SERIES_KEYS.map(series => ({ params: { series } }));
+}
+
+const key = Astro.params.series as SeriesKey;
+const { title, intro } = SERIES[key];
+const parts = getSeriesPosts(await getCollection("posts"), key);
+---
+
+<Layout title={`${title} | ${config.site.title}`} description={intro}>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={title} pageDesc={intro}>
+    <ol>
+      {parts.map((post, i) => <Card eyebrow={`Part ${i + 1}`} {...post} />)}
+    </ol>
+  </Main>
+  <Footer />
+</Layout>

@@ -8,6 +8,8 @@ Sitemap: ${sitemapURL.href}
 `;
 
 export const GET: APIRoute = ({ site }) => {
-  const sitemapURL = new URL("sitemap-index.xml", site);
+  // The sitemap lives under the base path (/Blog/), not at the domain root.
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+  const sitemapURL = new URL(`${base}sitemap-index.xml`, site);
   return new Response(getRobotsTxt(sitemapURL));
 };

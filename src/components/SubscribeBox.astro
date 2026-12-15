@@ -1,0 +1,43 @@
+---
+// "Get new posts by email" box, in the home sidebar and at the end of each post.
+// The email button shows only once `profile.newsletter` is set; RSS is always there.
+import IconRss from "@/assets/icons/IconRss.svg";
+import { profile } from "@/astro-paper.config";
+
+type Props = { class?: string };
+
+const { class: className } = Astro.props;
+const rssUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
+const hasEmail = Boolean(profile.newsletter);
+---
+
+<div
+  class:list={["border-border rounded-lg border p-4 text-sm", className]}
+  data-pagefind-ignore
+>
+  <h2 class="text-foreground mb-1 font-semibold">
+    {hasEmail ? "Get new posts by email" : "Get new posts"}
+  </h2>
+  <p class="text-muted-foreground mb-3">
+    Each new test, as soon as it's published.
+  </p>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    {
+      hasEmail && (
+        <a
+          href={profile.newsletter}
+          class="bg-accent text-accent-foreground rounded-md px-3 py-1.5 font-semibold hover:opacity-90"
+        >
+          Subscribe by email
+        </a>
+      )
+    }
+    <a
+      href={rssUrl}
+      class="text-accent inline-flex items-center gap-1 font-semibold hover:underline"
+    >
+      <IconRss width={16} height={16} class="stroke-accent stroke-2" />
+      {hasEmail ? "or follow by RSS" : "Follow by RSS"}
+    </a>
+  </div>
+</div>

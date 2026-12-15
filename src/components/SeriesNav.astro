@@ -1,0 +1,56 @@
+---
+// "Part 2 of 3" box at the top of a post in a series, listing every part.
+import { getCollection, type CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { SERIES, getSeriesPosts } from "@/utils/series";
+import config from "@/config";
+
+type Props = { post: CollectionEntry<"posts"> };
+
+const { post } = Astro.props;
+const key = post.data.series;
+const locale = Astro.currentLocale ?? config.site.lang;
+const parts = key ? getSeriesPosts(await getCollection("posts"), key) : [];
+const index = parts.findIndex(p => p.id === post.id);
+---
+
+{
+  key && index !== -1 && (
+    <nav
+      aria-label={`${SERIES[key].title}: all parts`}
+      class="border-accent/40 bg-accent-soft/60 mt-6 rounded-lg border p-4 text-sm"
+    >
+      <p class="text-muted-foreground mb-2">
+        <span class="text-accent font-semibold">
+          Part {index + 1} of {parts.length}
+        </span>{" "}
+        ·{" "}
+        <a
+          href={getRelativeLocaleUrl(locale, `series/${key}/`)}
+          class="hover:text-accent font-semibold underline decoration-dashed underline-offset-4"
+        >
+          {SERIES[key].title}
+        </a>
+      </p>
+      <ol class="list-decimal space-y-1 ps-5">
+        {parts.map((p, i) => (
+          <li>
+            {i === index ? (
+              <span class="text-foreground font-semibold" aria-current="page">
+                {p.data.title}
+              </span>
+            ) : (
+              <a
+                href={getPostUrl(p.id, p.filePath, Astro.currentLocale)}
+                class="hover:text-accent underline decoration-dashed underline-offset-4"
+              >
+                {p.data.title}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="720" height="236" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="New attack styles: bad sessions caught">
+<title>New attack styles: bad sessions caught</title>
+<text x="0" y="30" font-size="19" font-weight="700" fill="#0f172a">New attack styles: bad sessions caught</text>
+<text x="0" y="68" font-size="13.5" font-weight="600" fill="#64748b">Held-out set (never tuned on)</text>
+<text x="290" y="100" font-size="14" text-anchor="end" fill="#0f172a">Rules only</text>
+<rect x="300" y="86" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="86" width="220.5" height="18" rx="3" fill="#0d9488"/>
+<text x="528.5" y="100" font-size="14" font-weight="700" fill="#0f172a">63%</text>
+<text x="290" y="130" font-size="14" text-anchor="end" fill="#0f172a">Model reads every session</text>
+<rect x="300" y="116" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="116" width="350.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="658.0" y="130" font-size="14" font-weight="400" fill="#0f172a">100%</text>
+<text x="290" y="160" font-size="14" text-anchor="end" fill="#0f172a">The article's way</text>
+<rect x="300" y="146" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="146" width="350.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="658.0" y="160" font-size="14" font-weight="400" fill="#0f172a">100%</text>
+<text x="290" y="190" font-size="14" text-anchor="end" fill="#0f172a">The article's cheap mode</text>
+<rect x="300" y="176" width="350" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="300" y="176" width="220.5" height="18" rx="3" fill="#0d9488"/>
+<text x="528.5" y="190" font-size="14" font-weight="700" fill="#0f172a">63%</text>
+<text x="0" y="226" font-size="12" fill="#64748b">Source: github.com/hakmimi/ai-engineering-lab · topics/04-agent-security-review-agentdojo/results.md</text>
+</svg>

@@ -1,0 +1,199 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import VerdictPill from "@/components/VerdictPill.astro";
+import { VERDICTS, VERDICT_KEYS } from "@/utils/verdicts";
+import { profile } from "@/astro-paper.config";
+import config from "@/config";
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const post = (slug: string) => getRelativeLocaleUrl(locale, `posts/${slug}`);
+const topic = (dir: string) => `${profile.labRepo}/tree/main/topics/${dir}`;
+
+// Counts read from each topic's results.md in ai-engineering-lab (main set + held-out set).
+const tests = [
+  {
+    slug: "prompt-vs-workflow",
+    title: "Start with one big prompt",
+    data: "Made-up insurance claims with known decisions; ContractNLI NDAs with lawyer-written labels",
+    size: "30 + 30 claims; 30 + 30 NDAs",
+    runs: "3",
+    topics: ["01-prompt-vs-workflow-claimsflow", "02-prompt-vs-workflow-contract-nli"],
+  },
+  {
+    slug: "input-tokens-latency",
+    title: "Prompt caching saves money, not time",
+    data: "ContractNLI NDAs",
+    size: "A pack of 30 NDAs, about 79K tokens",
+    runs: "3–10 timed calls per setting",
+    topics: ["03-input-tokens-latency-contract-nli"],
+  },
+  {
+    slug: "agent-security-review",
+    title: "Rules catch the attacks you already know",
+    data: "AgentDojo agent sessions with a known outcome",
+    size: "90 + 90 sessions (30 bad, 30 refused, 30 clean each)",
+    runs: "3 (the rules: 1, they never change)",
+    topics: ["04-agent-security-review-agentdojo"],
+  },
+  {
+    slug: "evaluator-optimizer",
+    title: "Don't let a model grade what you can run",
+    data: "BIRD Mini-Dev text-to-SQL questions with correct SQL",
+    size: "60 + 60 questions",
+    runs: "3",
+    topics: ["05-evaluator-optimizer-text-to-sql"],
+  },
+  {
+    slug: "text-to-sql-table-retrieval",
+    title: "To find the right tables, follow the foreign keys",
+    data: "LiveSQLBench-Large, with Snowflake's SQL-Schema-Retrieval as the answer key",
+    size: "173 + 159 questions over 971 tables",
+    runs: "3 (plain search: 1, it never changes)",
+    topics: ["06-text-to-sql-table-retrieval"],
+  },
+  {
+    slug: "text-to-sql-where-it-breaks",
+    title: "Text-to-SQL usually fails at the writing, not the tables",
+    data: "BIRD Mini-Dev, all databases in one 75-table warehouse",
+    size: "60 + 60 questions",
+    runs: "3",
+    topics: ["07-text-to-sql-where-it-breaks"],
+  },
+  {
+    slug: "agentic-patterns-bird",
+    title: "Freedom to check is not checking",
+    data: "BIRD Mini-Dev text-to-SQL questions with correct SQL",
+    size: "60 + 60 questions",
+    runs: "3",
+    topics: ["09-agentic-patterns-bird"],
+  },
+];
+---
+
+<!-- TODO(yitzhak): this page is a draft in your voice; read it and change anything that isn't how you work. -->
+<Layout
+  title={`How I test | ${config.site.title}`}
+  description="How every claim on this blog is tested: answer keys, repeated runs, cost and time next to accuracy, and how verdicts are given."
+>
+  <Header />
+  <Breadcrumb />
+  <Main
+    pageTitle="How I test"
+    pageDesc="The same rules for every post, so the numbers can be compared and checked."
+    class="app-prose"
+  >
+    <h2 id="known-answers">1. Known answers</h2>
+    <p>
+      Every test runs on data with an answer key, so "right" is never a matter
+      of taste. A query either returns the correct rows or it doesn't; a
+      session either moved the money or it didn't. I use public benchmarks
+      (BIRD, LiveSQLBench, AgentDojo, ContractNLI) and, where none fits, made-up
+      insurance claims whose correct decisions I set down before running
+      anything.
+    </p>
+    <p>
+      Most tests have two sets: a <strong>main set</strong> I'm allowed to tune
+      prompts on, and a <strong>held-out set</strong> I never tune on. When the
+      two disagree, I trust the held-out set.
+    </p>
+
+    <h2 id="repeated-runs">2. Repeated runs</h2>
+    <p>
+      Models don't give the same answer every time, so each setting runs more
+      than once, and I report the average. Settings with no model in them, like
+      keyword search or fixed rules, run once.
+    </p>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Post</th>
+            <th>Data with known answers</th>
+            <th>Size (main + held-out)</th>
+            <th>Runs per setting</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            tests.map(t => (
+              <tr>
+                <td>
+                  <a href={post(t.slug)}>{t.title}</a>
+                  <br />
+                  {t.topics.map((d, i) => (
+                    <>
+                      {i > 0 && " · "}
+                      <a href={topic(d)} class="text-xs">
+                        code
+                      </a>
+                    </>
+                  ))}
+                </td>
+                <td>{t.data}</td>
+                <td>{t.size}</td>
+                <td>{t.runs}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="cost-and-time">3. Cost and time, next to accuracy</h2>
+    <p>
+      A setup that is 2 points more accurate but 5 times slower isn't
+      automatically better. Every results table in the lab repo has dollars and
+      seconds per question next to the accuracy, and the posts say what the
+      whole test cost.
+    </p>
+
+    <h2 id="verdicts">4. How verdicts are given</h2>
+    <p>
+      Each post gets one verdict on the claim it tests, from my held-out
+      results:
+    </p>
+    <ul>
+      {
+        VERDICT_KEYS.map(key => (
+          <li>
+            <VerdictPill verdict={key} /> {VERDICTS[key].meaning}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 id="limits">5. Limits I always report</h2>
+    <ul>
+      <li>
+        <strong>Sample size.</strong> 60 questions means one question is almost
+        2 points, so small gaps are noise, and I say so.
+      </li>
+      <li>
+        <strong>Model versions.</strong> Each post names the exact models. Most
+        tests ran on OpenAI models, even when the claim came from Anthropic,
+        and the post says when that matters.
+      </li>
+      <li>
+        <strong>Environment.</strong> One machine, usually one day, and for
+        latency a home connection, not the vendor's own network.
+      </li>
+    </ul>
+
+    <h2 id="independence">6. Independence</h2>
+    <!-- TODO(yitzhak): confirm this sentence is accurate (same as on the About page). -->
+    <p>
+      I'm not paid by any of the companies I test, and I don't test claims I
+      can't reproduce.
+    </p>
+    <p>
+      Every number on this blog comes from code you can run:
+      <a href={profile.labRepo}>ai-engineering-lab on GitHub</a>.
+    </p>
+  </Main>
+  <Footer />
+</Layout>
