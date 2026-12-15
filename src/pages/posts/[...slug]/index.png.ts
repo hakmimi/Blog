@@ -7,6 +7,7 @@ import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import { getPostSlug } from "@/utils/getPostPaths";
 import { postFilter } from "@/utils/postFilter";
 import config from "@/config";
+import { VERDICTS, type VerdictKey } from "@/utils/verdicts";
 
 export async function getStaticPaths() {
   if (!config.features.dynamicOgImage) {
@@ -44,6 +45,10 @@ export const GET: APIRoute = async ({ props, url }) => {
       res.arrayBuffer()
     ),
   ]);
+
+  const verdict = props.data.verdict
+    ? VERDICTS[props.data.verdict as VerdictKey]
+    : undefined;
 
   const svg = await satori(
     {
@@ -107,16 +112,49 @@ export const GET: APIRoute = async ({ props, url }) => {
                   },
                   children: [
                     {
-                      type: "p",
+                      type: "div",
                       props: {
                         style: {
-                          fontSize: 72,
-                          fontWeight: "bold",
-                          margin: "17px 0 0",
+                          display: "flex",
+                          flexDirection: "column",
                           maxHeight: "80%",
-                          overflow: "hidden",
                         },
-                        children: props.data.title,
+                        children: [
+                          // The verdict pill, in the same colors as on the site (light mode).
+                          ...(verdict
+                            ? [
+                                {
+                                  type: "div",
+                                  props: {
+                                    style: {
+                                      display: "flex",
+                                      alignSelf: "flex-start",
+                                      marginTop: "12px",
+                                      padding: "6px 22px",
+                                      borderRadius: "9999px",
+                                      fontSize: 30,
+                                      fontWeight: "bold",
+                                      color: verdict.hex.fg,
+                                      background: verdict.hex.bg,
+                                    },
+                                    children: verdict.label,
+                                  },
+                                },
+                              ]
+                            : []),
+                          {
+                            type: "p",
+                            props: {
+                              style: {
+                                fontSize: 72,
+                                fontWeight: "bold",
+                                margin: "17px 0 0",
+                                overflow: "hidden",
+                              },
+                              children: props.data.title,
+                            },
+                          },
+                        ],
                       },
                     },
                     {
