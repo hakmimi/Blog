@@ -12,6 +12,7 @@ articles:
 topics: ["09-agentic-patterns-bird"]
 verdict: holds # TODO(yitzhak): confirm verdict
 keyResult: "Workflows 57–61% vs agent 45% on new databases" # TODO(yitzhak): confirm
+series: "text-to-sql"
 draft: false
 ---
 

@@ -8,6 +8,7 @@ import SourceLogos from "@/components/SourceLogos.astro";
 import ArticleInfo from "@/components/ArticleInfo.astro";
 import PostMeta from "@/components/PostMeta.astro";
 import VerdictPill from "@/components/VerdictPill.astro";
+import SeriesNav from "@/components/SeriesNav.astro";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyStr } from "@/utils/slugify";
@@ -149,6 +150,8 @@ const ogImage = ogImageUrl
       </span>
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
+
+    <SeriesNav post={post} />
 
     <div class="post-body mt-8">
       <PostToc headings={tocHeadings} />

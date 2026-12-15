@@ -4,6 +4,7 @@ import { glob } from "astro/loaders";
 import config from "@/config";
 import { SOURCE_KEYS } from "@/utils/sources";
 import { VERDICT_KEYS } from "@/utils/verdicts";
+import { SERIES_KEYS } from "@/utils/series";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -21,6 +22,8 @@ const posts = defineCollection({
       verdict: z.enum(VERDICT_KEYS).optional(),
       // One short line with the headline number, shown in bold on the card.
       keyResult: z.string().optional(),
+      // A series the post is part of, from src/utils/series.ts; parts are ordered by pubDatetime.
+      series: z.enum(SERIES_KEYS).optional(),
       title: z.string(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),

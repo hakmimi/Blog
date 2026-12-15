@@ -12,6 +12,7 @@ articles:
 topics: ["07-text-to-sql-where-it-breaks"]
 verdict: not-shown # TODO(yitzhak): confirm verdict
 keyResult: "3 of 4 wrong answers had every table they needed" # TODO(yitzhak): confirm
+series: "text-to-sql"
 draft: false
 ---
 
