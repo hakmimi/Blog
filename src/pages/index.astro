@@ -9,6 +9,8 @@ import Card from "@/components/Card.astro";
 import { getPostsByArticleDate } from "@/utils/getPostsByArticleDate";
 import { SOURCES, type SourceKey } from "@/utils/sources";
 import config from "@/config";
+import { profile } from "@/astro-paper.config";
+import { getAssetPath } from "@/utils/withBase";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const posts = getPostsByArticleDate(await getCollection("posts"));
@@ -18,7 +20,10 @@ const homePath = getRelativeLocaleUrl(locale, "");
 const counts = new Map<SourceKey, number>();
 for (const p of posts) for (const s of p.data.source) counts.set(s, (counts.get(s) ?? 0) + 1);
 const companies = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-const labUrl = "https://github.com/hakmimi/ai-engineering-lab";
+const labUrl = profile.labRepo;
+// Shown on the teal circle until there is a photo: first letters of the first and last name.
+const words = profile.name.trim().split(/\s+/);
+const initials = (words.length > 1 ? words[0][0] + words.at(-1)![0] : words[0][0]).toUpperCase();
 ---
 
 <Layout>
@@ -60,10 +65,26 @@ const labUrl = "https://github.com/hakmimi/ai-engineering-lab";
 
       <aside class="border-border text-muted-foreground space-y-7 pb-10 text-sm max-md:border-t max-md:pt-8 md:border-s md:ps-8 md:pt-12">
         <div>
-          <div class="from-accent to-accent-2 mb-3 size-11 rounded-full bg-linear-to-br"></div>
-          <h2 class="text-foreground mb-1.5 font-semibold">About</h2>
-          <!-- TODO(Yitzhak): a line about you. -->
+          {profile.photo ? (
+            <img
+              src={getAssetPath(profile.photo)}
+              alt={profile.name}
+              width="56"
+              height="56"
+              class="mb-3 size-14 rounded-full object-cover"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              class="from-accent to-accent-2 text-accent-foreground mb-3 flex size-14 items-center justify-center rounded-full bg-linear-to-br text-lg font-bold"
+            >
+              {initials}
+            </div>
+          )}
+          <h2 class="text-foreground mb-0.5 font-semibold">{profile.name}</h2>
+          <p class="mb-3">{profile.tagline}</p>
           <p>I take claims from company engineering posts and test them on public data. The code and every number are on GitHub.</p>
+          <a href={getRelativeLocaleUrl(locale, "about")} class="text-accent mt-1 inline-block font-semibold hover:underline">More about me →</a>
         </div>
         <div>
           <h2 class="text-foreground mb-2 font-semibold">Companies tested</h2>
