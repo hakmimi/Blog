@@ -16,6 +16,9 @@ export const profile = {
 export default defineAstroPaperConfig({
   site: {
     url: "https://hakmimi.github.io/",
+    // TODO(yitzhak): blog name. This one value sets the header, <title>, RSS title, OG site name
+    // and share images. Ideas: "Claim Check", "Tested, Not Told", "<Name> · AI Engineering Lab".
+    // The URL keeps its /Blog/ base either way (set in astro.config.ts), so no links break.
     title: "Blog",
     description: "Notes from what I learn and build.",
     author: profile.name,
