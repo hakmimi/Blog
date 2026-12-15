@@ -12,6 +12,7 @@ articles:
 topics: ["14-question-position-contract-nli"]
 verdict: not-shown # TODO(yitzhak): confirm verdict
 keyResult: "Question first 80.9% vs last 80.7%: a tie" # TODO(yitzhak): confirm
+series: "long-context"
 draft: false
 ---
 

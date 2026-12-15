@@ -11,6 +11,7 @@ articles:
 topics: ["13-context-rot-contract-nli"]
 verdict: not-shown # TODO(yitzhak): confirm verdict
 keyResult: "80% right with 1 NDA or 30, zero wrong-NDA citations" # TODO(yitzhak): confirm
+series: "long-context"
 draft: false
 ---
 

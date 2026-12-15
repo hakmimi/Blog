@@ -12,6 +12,7 @@ articles:
 topics: ["03-input-tokens-latency-contract-nli"]
 verdict: partly # TODO(yitzhak): confirm verdict
 keyResult: "Caching cut the bill 85%, but the first word came no sooner (1.20 s off, 1.56 s on)" # TODO(yitzhak): confirm
+series: "long-context"
 draft: false
 ---
 
