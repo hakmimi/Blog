@@ -1,4 +1,4 @@
-# Blog
+# AI & Other Variables
 
 My blog, live at https://hakmimi.github.io/Blog/. Built with Astro and the [AstroPaper](https://github.com/satnaing/astro-paper) theme (MIT). Every number in a post comes from the [ai-engineering-lab](https://github.com/hakmimi/ai-engineering-lab) repo.
 
