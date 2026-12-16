@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconRss from "@/assets/icons/IconRss.svg";
 import Layout from "@/layouts/Layout.astro";
@@ -13,6 +14,7 @@ import { profile } from "@/astro-paper.config";
 import { getAssetPath } from "@/utils/withBase";
 import SubscribeBox from "@/components/SubscribeBox.astro";
 import { VERDICTS, VERDICT_KEYS } from "@/utils/verdicts";
+import chess from "@/assets/images/home/chess.png";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const posts = getPostsByPubDate(await getCollection("posts"));
@@ -46,6 +48,14 @@ const initials = (words.length > 1 ? words[0][0] + words.at(-1)![0] : words[0][0
     <div class="grid gap-x-12 md:grid-cols-[minmax(0,1fr)_15rem]">
       <div>
         <section id="hero" class="pt-10 pb-6">
+          <Image
+            src={chess}
+            alt="A chess game in progress on a wooden board."
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 768px) 720px, 100vw"
+            loading="eager"
+            class="mb-8 h-auto w-full rounded-lg"
+          />
           <h1 class="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
             I test what AI companies{" "}
             <span class="from-accent to-accent-2 bg-linear-to-r bg-clip-text text-transparent">say works</span>.
