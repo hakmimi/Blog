@@ -5,7 +5,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export const profile = {
   name: "Yitzhak Hakmimi",
   tagline:
-    "15 years building and validating risk models in insurance and banking.",
+    "Data scientist. About 15 years with data, statistics, machine learning and, more recently, AI systems.",
   photo: "", // TODO(yitzhak): add public/images/yitzhak.jpg, then set "images/yitzhak.jpg"
   linkedin: "", // TODO(yitzhak): linkedin url
   email: "", // TODO(yitzhak): email

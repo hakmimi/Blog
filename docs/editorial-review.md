@@ -16,7 +16,7 @@ Rules for the reviews: [PHILOSOPHY.md](../PHILOSOPHY.md), [WRITING_GUIDELINES.md
 
 - **Independence sentence**, removed from About and How I test until confirmed: "I'm not paid by any of the companies I test, and I don't test claims I can't reproduce."
 - **New site wording drafted for you** (homepage sidebar, How I test sections 6–8): check it is in your voice and accurate. The About page is now your own text.
-- **Profile details**, empty until you supply them (an empty one is hidden): LinkedIn, email, photo, newsletter (`profile` in `astro-paper.config.ts`). The sidebar tagline still says "15 years building and validating risk models in insurance and banking"; your new About is broader. Keep it or change it.
+- **Profile details**, empty until you supply them (an empty one is hidden): LinkedIn, email, photo, newsletter (`profile` in `astro-paper.config.ts`). The sidebar tagline and intro now follow your About text (2026-12-16).
 
 ## Needs lab work (not writing)
 
