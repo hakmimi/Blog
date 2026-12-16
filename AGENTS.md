@@ -32,3 +32,5 @@ The personal research notebook of a curious data scientist, supported by a serio
 - Posts `src/content/posts/<slug>.md` (start from `docs/post-template.md`). Allowed values: `src/utils/sources.ts`, `verdicts.ts`, `series.ts`. A post that reports a lab experiment also needs a row in `src/pages/how-i-test.astro`; a lab note or essay without one doesn't.
 - Site pages: `src/pages/` (home, how-i-test, philosophy, timeline); About text `src/content/pages/about.md` (the author's own words: edit only when asked); author name, links and settings `astro-paper.config.ts` (an empty link is hidden, so unconfirmed details stay empty).
 - Photos `public/images/posts/` (free licence, credit in caption); charts `public/charts/<slug>.svg` (`npm run charts`); diagrams `src/assets/images/<slug>/`.
+
+For a research closeout, use the [investigation map and stopping guidance](CLAUDE.md#investigation-maps-and-stopping) when it clarifies how the conclusion changed.

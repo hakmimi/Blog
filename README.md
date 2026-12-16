@@ -63,3 +63,7 @@ npm run build    # what Pages runs
 ## Settings
 
 Site name, author, links and features: `astro-paper.config.ts`.
+
+## Research investigations
+
+Use an [investigation map](CLAUDE.md#investigation-maps-and-stopping) when it helps readers see how competing explanations were tested and why the study stopped. Keep detailed evidence in the lab and use the article to tell the story.
