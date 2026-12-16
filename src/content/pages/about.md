@@ -1,20 +1,46 @@
 ---
 title: "About"
-description: "Who writes this blog, and how the tests are done."
+description: "Who writes this blog, what it looks for, and how the experiments are done."
 ---
 
-I'm Yitzhak, a data scientist with about 15 years in analytics, most of them building risk and pricing models for insurers and banks. My job has always been to check whether a number holds up before anyone bets money on it.
+I'm Yitzhak Hakmimi, a data scientist with about 15 years of experience working with data, statistics, machine learning and, more recently, AI systems.
 
-AI companies publish a lot of advice on how to build with LLMs, and most of it comes without numbers. So I take one claim at a time, build a test with known answers on public data, and report what happened. Sometimes the claim holds. Often it holds only part of the way.
+Much of my career has involved building models that people use to make real decisions. Along the way, I've learned that understanding why a model works is often more interesting than getting it to work in the first place.
 
-**How the posts read:** each one starts with a story from history that has the same shape as the result, then says plainly what happened, including what surprised me. Exact numbers sit in the footnotes. Related posts are grouped in series: [Text-to-SQL, tested](/Blog/series/text-to-sql/) and [Long documents, tested](/Blog/series/long-context/).
+## Why I write
 
-**How I test:** public datasets, known answers, repeated runs, and cost and time measured next to accuracy. The code and every number are on GitHub. See [How I test](/Blog/how-i-test/).
+AI & Other Variables is my personal research notebook. It's where I explore things I'm curious about, question assumptions, test ideas and occasionally discover that I was asking the wrong question.
 
-**What I don't do:** I'm not paid by any of the companies I test, and I don't test claims I can't reproduce.
+Sometimes I start with a recommendation from an AI company. Sometimes with an unexpected result, a statistical question, or an idea I can't quite get out of my head.
 
-<!-- TODO(yitzhak): confirm the "What I don't do" sentence is accurate. -->
+I'm particularly interested in the space between AI, data science, statistics and decision-making. What makes a system reliable? How do we know an improvement is real? Why do seemingly intelligent systems make surprisingly simple mistakes?
 
-**Say hi:** [GitHub](https://github.com/hakmimi). Got a claim you want tested? [Open an issue](https://github.com/hakmimi/ai-engineering-lab/issues/new).
+And sometimes, I just want to see what happens.
 
-<!-- TODO(yitzhak): add " · [LinkedIn](<linkedin url>) · [Email](mailto:<email>)" after the GitHub link above. -->
+## What you'll find here
+
+Experiments, stories, observations and questions that don't always have answers.
+
+I enjoy connecting ideas from different fields — statistics, science, history, engineering and human behavior. Sometimes an old story helps explain a very modern problem.
+
+Not everything here needs to become a large experiment. Some posts may be short lab notes, others more substantial investigations, and others simply ideas worth exploring.
+
+I want the writing to be personal, accessible and enjoyable, without compromising the quality of the work behind it.
+
+**Easy to read. Hard to dismiss.**
+
+## Behind the blog
+
+The blog tells the story. The [research lab](https://github.com/hakmimi/ai-engineering-lab) holds the code, experimental design, results and supporting analysis.
+
+I use AI as a research partner — to challenge ideas, explore alternatives, write code and review experiments. The questions I choose, the decisions I make and the conclusions I draw remain my responsibility.
+
+You can read more about the [philosophy behind the blog](/Blog/philosophy/) and [how I conduct experiments](/Blog/how-i-test/).
+
+## Say hi
+
+I particularly enjoy conversations that start with a good question.
+
+If something here makes you curious, challenges an assumption of yours, or makes you disagree with me, I'd love to hear about it.
+
+[GitHub](https://github.com/hakmimi) · [Suggest a research question](https://github.com/hakmimi/ai-engineering-lab/issues/new)

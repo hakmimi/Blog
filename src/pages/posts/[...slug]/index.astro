@@ -10,6 +10,8 @@ import PostMeta from "@/components/PostMeta.astro";
 import VerdictPill from "@/components/VerdictPill.astro";
 import SeriesNav from "@/components/SeriesNav.astro";
 import SubscribeBox from "@/components/SubscribeBox.astro";
+import Corrections from "@/components/Corrections.astro";
+import RelatedPosts from "@/components/RelatedPosts.astro";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyStr } from "@/utils/slugify";
@@ -169,8 +171,12 @@ const ogImage = ogImageUrl
       </article>
     </div>
 
+    <Corrections post={post} class="mt-8" />
+
+    <RelatedPosts post={post} class="mt-8" />
+
     <p class="text-muted-foreground mt-8 text-[0.95rem]" data-pagefind-ignore>
-      Know a claim that should be tested?{" "}
+      Know a claim or a question worth testing?{" "}
       <a
         href={`${profile.labRepo}/issues/new`}
         class="text-accent font-semibold underline decoration-dashed underline-offset-4"

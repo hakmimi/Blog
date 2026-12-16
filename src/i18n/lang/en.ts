@@ -9,6 +9,7 @@ export default {
     archives: "Archives",
     timeline: "Timeline",
     howITest: "How I test",
+    philosophy: "Philosophy",
     search: "Search",
   },
   post: {
@@ -48,7 +49,7 @@ export default {
     tagsDesc: "All the tags used in posts.",
 
     postsTitle: "Posts",
-    postsDesc: "Every claim I've tested, newest first.",
+    postsDesc: "Every post so far, newest first.",
 
     archivesTitle: "Archives",
     archivesDesc: "Every post, by the month it came out.",
