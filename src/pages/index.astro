@@ -8,33 +8,12 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import { getPostsByPubDate } from "@/utils/getPostsByPubDate";
-import { SOURCES, type SourceKey } from "@/utils/sources";
 import config from "@/config";
-import { profile } from "@/astro-paper.config";
-import { getAssetPath } from "@/utils/withBase";
-import SubscribeBox from "@/components/SubscribeBox.astro";
-import { VERDICTS, VERDICT_KEYS } from "@/utils/verdicts";
 import chess from "@/assets/images/home/chess.png";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const posts = getPostsByPubDate(await getCollection("posts"));
 const homePath = getRelativeLocaleUrl(locale, "");
-
-// How many posts test each company's articles, most first.
-const counts = new Map<SourceKey, number>();
-for (const p of posts) for (const s of p.data.source) counts.set(s, (counts.get(s) ?? 0) + 1);
-const companies = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-const labUrl = profile.labRepo;
-// The lab experiments behind the visible posts: distinct folders under topics/ (one post can report two).
-const experiments = new Set(posts.flatMap(p => p.data.topics)).size;
-// How many posts got each verdict, in the order of VERDICT_KEYS; verdicts no post has are left out.
-// Only posts that test someone's claim have a verdict, so this is not a count of all posts.
-const verdictCounts = VERDICT_KEYS.map(
-  k => [k, posts.filter(p => p.data.verdict === k).length] as const
-).filter(([, n]) => n > 0);
-// Shown on the teal circle until there is a photo: first letters of the first and last name.
-const words = profile.name.trim().split(/\s+/);
-const initials = (words.length > 1 ? words[0][0] + words.at(-1)![0] : words[0][0]).toUpperCase();
 ---
 
 <Layout>
@@ -43,118 +22,40 @@ const initials = (words.length > 1 ? words[0][0] + words.at(-1)![0] : words[0][0
     id="main-content"
     data-layout="index"
     data-home-path={homePath}
-    class="app-layout-wide my-1"
+    class="app-layout my-1"
   >
-    <div class="grid gap-x-12 md:grid-cols-[minmax(0,1fr)_15rem]">
-      <div>
-        <section id="hero" class="pt-10 pb-6">
-          <h1 class="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
-            There's always{" "}
-            <span class="from-accent to-accent-2 bg-linear-to-r bg-clip-text text-transparent">another variable</span>.
-          </h1>
-          <p class="text-muted-foreground mt-3 text-lg">
-            Exploring AI, statistics and machine learning through experiments, unexpected results and questions that lead to more questions.
-            <a
-              target="_blank"
-              href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-              class="ms-1 inline-block align-middle"
-              aria-label="RSS Feed"
-              title="RSS Feed"
-            >
-              <IconRss width={18} height={18} class="stroke-accent stroke-3" />
-            </a>
-          </p>
-          <Image
-            src={chess}
-            alt="A chess game in progress on a wooden board."
-            widths={[640, 960, 1280]}
-            sizes="(min-width: 768px) 720px, 100vw"
-            loading="eager"
-            class="mt-8 h-auto w-full rounded-lg"
-          />
+    <section id="hero" class="pt-10 pb-6">
+      <h1 class="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
+        There's always{" "}
+        <span class="from-accent to-accent-2 bg-linear-to-r bg-clip-text text-transparent">another variable</span>.
+      </h1>
+      <p class="text-muted-foreground mt-3 text-lg">
+        I'm Yitzhak, a data scientist interested in AI, statistics, machine learning and how we make decisions. I write about things I'm curious about, experiments I've tried and what I learn along the way.
+        <a
+          target="_blank"
+          href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+          class="ms-1 inline-block align-middle"
+          aria-label="RSS Feed"
+          title="RSS Feed"
+        >
+          <IconRss width={18} height={18} class="stroke-accent stroke-3" />
+        </a>
+      </p>
+      <Image
+        src={chess}
+        alt="A chess game in progress on a wooden board."
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 768px) 720px, 100vw"
+        loading="eager"
+        class="mt-8 h-auto w-full rounded-lg"
+      />
+    </section>
 
-          {/* A collection, not a scoreboard: every count comes from the posts' frontmatter, so it updates by itself. */}
-          <div class="border-border mt-6 rounded-lg border p-4">
-            <p class="text-foreground font-semibold">
-              {posts.length} {posts.length === 1 ? "post" : "posts"} so far, from {experiments} {experiments === 1 ? "experiment" : "experiments"} in the lab.
-            </p>
-            {verdictCounts.length > 0 && (
-              <p class="text-muted-foreground mt-1.5 text-sm">
-                Where a post tests someone's claim, it says how the claim held up:{" "}
-                <span class="inline-flex flex-wrap gap-1.5 align-middle" aria-label="Verdicts so far">
-                  {verdictCounts.map(([key, n]) => (
-                    <span
-                      title={VERDICTS[key].meaning}
-                      class:list={["rounded-full px-2 py-px text-xs font-semibold", VERDICTS[key].pill]}
-                    >
-                      {VERDICTS[key].label} · {n}
-                    </span>
-                  ))}
-                </span>
-              </p>
-            )}
-            <p class="mt-3 text-sm">
-              <a href={getRelativeLocaleUrl(locale, "philosophy")} class="text-accent font-semibold hover:underline">Why I work this way →</a>
-              <span class="text-muted-foreground mx-2" aria-hidden="true">·</span>
-              <a href={getRelativeLocaleUrl(locale, "how-i-test")} class="text-accent font-semibold hover:underline">How I test →</a>
-              <span class="text-muted-foreground mx-2" aria-hidden="true">·</span>
-              <a href={labUrl} class="text-accent font-semibold hover:underline">Code and results on GitHub →</a>
-            </p>
-          </div>
-        </section>
-
-        <section id="posts" class="pb-10">
-          <ul>
-            {posts.map(post => <Card variant="h2" {...post} />)}
-          </ul>
-        </section>
-      </div>
-
-      <aside class="border-border text-muted-foreground space-y-7 pb-10 text-sm max-md:border-t max-md:pt-8 md:border-s md:ps-8 md:pt-12">
-        <div>
-          {profile.photo ? (
-            <img
-              src={getAssetPath(profile.photo)}
-              alt={profile.name}
-              width="56"
-              height="56"
-              class="mb-3 size-14 rounded-full object-cover"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              class="from-accent to-accent-2 text-accent-foreground mb-3 flex size-14 items-center justify-center rounded-full bg-linear-to-br text-lg font-bold"
-            >
-              {initials}
-            </div>
-          )}
-          <h2 class="text-foreground mb-0.5 font-semibold">{profile.name}</h2>
-          <p class="mb-3">{profile.tagline}</p>
-          <p>This is my personal research notebook. Sometimes I start with a recommendation from an AI company, sometimes with an unexpected result or a question I can't get out of my head. The code and the results are on GitHub.</p>
-          <a href={getRelativeLocaleUrl(locale, "about")} class="text-accent mt-1 inline-block font-semibold hover:underline">More about me →</a>
-        </div>
-        <div>
-          <h2 class="text-foreground mb-2 font-semibold">Claims tested from</h2>
-          <ul class="flex flex-wrap gap-1.5">
-            {companies.map(([key, n]) => (
-              <li class="bg-accent-soft text-accent rounded-full px-2.5 py-0.5 text-xs font-semibold">
-                {SOURCES[key].name}{n > 1 && ` · ${n}`}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 class="text-foreground mb-1.5 font-semibold">Timeline</h2>
-          <p>Every tested article, placed by the year it came out.</p>
-          <a href={getRelativeLocaleUrl(locale, "timeline")} class="text-accent mt-1 inline-block font-semibold hover:underline">Open the timeline →</a>
-        </div>
-        <SubscribeBox />
-        <div>
-          <h2 class="text-foreground mb-1.5 font-semibold">Code</h2>
-          <a href={labUrl} class="text-accent font-semibold hover:underline">ai-engineering-lab on GitHub →</a>
-        </div>
-      </aside>
-    </div>
+    <section id="posts" class="pb-10">
+      <ul>
+        {posts.map(post => <Card variant="h2" {...post} />)}
+      </ul>
+    </section>
   </main>
   <Footer />
 </Layout>

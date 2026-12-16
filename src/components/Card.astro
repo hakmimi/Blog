@@ -6,7 +6,6 @@ import config from "@/config";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import SourceLogos from "./SourceLogos.astro";
-import ArticleInfo from "./ArticleInfo.astro";
 import PostMeta from "./PostMeta.astro";
 import VerdictPill from "./VerdictPill.astro";
 
@@ -18,7 +17,7 @@ type Props = {
 
 const { variant: Heading = "h2", eyebrow, id, data, filePath } = Astro.props;
 
-const { title, description, source, articles, keyResult, tags } = data;
+const { title, description, source, keyResult, tags } = data;
 const locale = Astro.currentLocale ?? config.site.lang;
 // The card shows the summary's first sentence (the claim under test) so it fits in two lines;
 // the bold key result above it carries the finding. "1.20 s" is safe: a sentence ends at
@@ -46,9 +45,6 @@ const claim = description.match(/^.*?[.!?](?=\s+[A-Z"'])/)?.[0] ?? description;
   </div>
   {keyResult && <p class="text-foreground mt-2 text-[0.95rem] leading-snug font-semibold">{keyResult}</p>}
   <p class="text-muted-foreground mt-1.5 line-clamp-2 text-[0.95rem] leading-relaxed" title={description}>{claim}</p>
-  <div class="mt-2">
-    <ArticleInfo articles={articles} />
-  </div>
   {/* Plain links, not <Tag>: its transition:name would repeat when two cards share a tag. */}
   <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs" aria-label="Tags">
     {tags.map(tag => (

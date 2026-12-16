@@ -1,6 +1,6 @@
 import { defineAstroPaperConfig } from "./src/types/config";
 
-// Who writes the blog: the sidebar, footer and social links read from here.
+// Who writes the blog: the footer and social links read from here.
 // An empty value is hidden on the site, so nothing ever links to a placeholder.
 export const profile = {
   name: "Yitzhak Hakmimi",

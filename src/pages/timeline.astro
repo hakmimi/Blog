@@ -7,6 +7,7 @@ import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import { postFilter } from "@/utils/postFilter";
+import { SOURCES, type SourceKey } from "@/utils/sources";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -19,8 +20,14 @@ const t = useTranslations(locale);
 type Post = CollectionEntry<"posts">;
 const articleDate = (post: Post) => post.data.articles[0]?.date;
 
-const posts = (await getCollection("posts"))
-  .filter(postFilter)
+const visible = (await getCollection("posts")).filter(postFilter);
+
+// How many posts test each company's articles, most first.
+const counts = new Map<SourceKey, number>();
+for (const p of visible) for (const s of p.data.source) counts.set(s, (counts.get(s) ?? 0) + 1);
+const companies = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+
+const posts = visible
   .filter(post => articleDate(post))
   .sort((a, b) => articleDate(b)!.getTime() - articleDate(a)!.getTime());
 
@@ -45,6 +52,20 @@ for (const post of posts) {
   <Breadcrumb />
 
   <Main pageTitle={t.pages.timelineTitle} pageDesc={t.pages.timelineDesc}>
+    {
+      companies.length > 0 && (
+        <div class="mb-8">
+          <h2 class="mb-2 font-semibold">Claims tested from</h2>
+          <ul class="flex flex-wrap gap-1.5">
+            {companies.map(([key, n]) => (
+              <li class="bg-accent-soft text-accent rounded-full px-2.5 py-0.5 text-xs font-semibold">
+                {SOURCES[key].name}{n > 1 && ` · ${n}`}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
     {
       [...groups.entries()].map(([year, months]) => (
         <div>
