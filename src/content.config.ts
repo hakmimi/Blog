@@ -18,6 +18,11 @@ const posts = defineCollection({
       modDatetime: z.date().optional().nullable(),
       // When the experiment was last re-run; shown as "Re-run <date>" when set.
       lastRerun: z.coerce.date().optional(),
+      // Dated fixes to a published finding, oldest first. Shown at the end of the post and as
+      // "Corrected <date>" under its title. Spelling and formatting fixes don't need one.
+      corrections: z
+        .array(z.object({ date: z.coerce.date(), note: z.string() }))
+        .default([]),
       // What the test found about the claim: holds | partly | not-shown | contradicted.
       verdict: z.enum(VERDICT_KEYS).optional(),
       // One short line with the headline number, shown in bold on the card.

@@ -120,7 +120,7 @@ const tests = rows
 <!-- TODO(yitzhak): this page is a draft in your voice; read it and change anything that isn't how you work. -->
 <Layout
   title={`How I test | ${config.site.title}`}
-  description="How every claim on this blog is tested: answer keys, repeated runs, cost and time next to accuracy, and how verdicts are given."
+  description="How the experiments on this blog are run: answer keys, repeated runs, cost and time next to accuracy, verdicts, AI help and corrections."
 >
   <Header />
   <Breadcrumb />
@@ -203,8 +203,9 @@ const tests = rows
     <p>
       Before any paid run, the expected result is written down, so I can't
       quietly move the goalposts afterwards. When the guess came from Claude,
-      the AI I build these experiments with, the post says so. Then each post
-      gets one verdict on the claim it tests, from my held-out results:
+      the AI I build these experiments with, the post says so. A post that
+      tests someone's claim then gets one verdict on it, from my held-out
+      results:
     </p>
     <ul>
       {
@@ -215,6 +216,11 @@ const tests = rows
         ))
       }
     </ul>
+    <p>
+      Not every post has a verdict. When a post looks into odd behavior or a
+      question of my own, or the evidence doesn't support a clear call, it says
+      what changed in my thinking and what I'd test next.
+    </p>
 
     <h2 id="limits">5. Limits I always report</h2>
     <ul>
@@ -241,13 +247,43 @@ const tests = rows
         footnotes, and its cost is counted.
       </li>
     </ul>
-
-    <h2 id="independence">6. Independence</h2>
-    <!-- TODO(yitzhak): confirm this sentence is accurate (same as on the About page). -->
     <p>
-      I'm not paid by any of the companies I test, and I don't test claims I
-      can't reproduce.
+      A limit that changes how a result should be read belongs in the text,
+      next to that result, not only in a footnote. Details stay in the
+      footnotes and the lab. I'm reviewing the older posts against this rule
+      one at a time.
     </p>
+
+    <h2 id="exploring-and-confirming">6. Exploring and confirming</h2>
+    <p>
+      Some results answer the question I planned and predicted before the
+      runs. Others turn up later, while I read the failures. Those are often
+      the most interesting part, but they are leads, not proof, until a new
+      test checks them. When the difference matters, the post says which is
+      which. One post can have both.
+    </p>
+
+    <h2 id="ai-help">7. Where AI fits in</h2>
+    <p>
+      I build these experiments with AI, mostly Claude: it helps write the
+      code, challenges ideas, reviews the design and edits the posts. It also
+      writes some of the predictions before the runs. Choosing the question,
+      approving the design and drawing the conclusion are my job, and so are
+      the mistakes. A post mentions AI when it shaped the research, not as a
+      routine line. More on the <a href={getRelativeLocaleUrl(locale, "philosophy")}>Philosophy</a> page.
+    </p>
+
+    <h2 id="corrections">8. Corrections</h2>
+    <p>
+      When I find a mistake in a published finding, I fix it in the open: the
+      post gets a dated note at the end and "Corrected" with the date under
+      its title. Spelling and formatting fixes don't get a note. Published
+      results are never changed silently.
+    </p>
+
+    <h2 id="independence">9. Show the work</h2>
+    {/* TODO(yitzhak): hidden until you confirm it is accurate (same as on the About page):
+      "I'm not paid by any of the companies I test, and I don't test claims I can't reproduce." */}
     <p>
       Every number on this blog comes from code you can run:
       <a href={profile.labRepo}>ai-engineering-lab on GitHub</a>.

@@ -1,5 +1,6 @@
 ---
-// "Published 4 Nov 2026 · 2 min read", plus "· Re-run <date>" when the experiment was re-run.
+// "Published 4 Nov 2026 · 2 min read", plus "· Re-run <date>" when the experiment was re-run
+// and "· Corrected <date>" (the latest entry in `corrections:`) when a finding was fixed.
 // Used on cards and under each post title.
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -19,7 +20,10 @@ type Props = {
 };
 
 const { post, size = "sm", class: className } = Astro.props;
-const { pubDatetime, lastRerun, timezone: postTz } = post.data;
+const { pubDatetime, lastRerun, corrections, timezone: postTz } = post.data;
+const lastCorrection = corrections.length
+  ? new Date(Math.max(...corrections.map(c => c.date.getTime())))
+  : undefined;
 const tz = resolveTimezone(postTz ?? config.site.timezone);
 const day = (d: Date) => dayjs(d).tz(tz);
 const minutes = readingMinutes(post.body);
@@ -44,6 +48,19 @@ const minutes = readingMinutes(post.body);
           Re-run{" "}
           <time datetime={day(lastRerun).toISOString()}>
             {day(lastRerun).format("D MMM YYYY")}
+          </time>
+        </span>
+      </>
+    )
+  }
+  {
+    lastCorrection && (
+      <>
+        <span aria-hidden="true"> · </span>
+        <span>
+          Corrected{" "}
+          <time datetime={day(lastCorrection).toISOString()}>
+            {day(lastCorrection).format("D MMM YYYY")}
           </time>
         </span>
       </>

@@ -20,7 +20,7 @@ export default defineAstroPaperConfig({
     // The blog name. This one value sets the header, <title>, RSS title, OG site name, share
     // images and the favicon initials ("AV"). The URL keeps its /Blog/ base (astro.config.ts).
     title: "AI & Other Variables",
-    description: "I test what AI companies say works: real claims from engineering blogs, checked on public benchmarks.",
+    description: "I test what AI companies say works, investigate unexpected AI behavior, and explore questions of my own — through experiments, not assumptions.",
     author: profile.name,
     profile: "https://github.com/hakmimi",
     ogImage: "default-og.jpg",
