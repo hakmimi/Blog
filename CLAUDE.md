@@ -4,7 +4,7 @@ Astro + AstroPaper blog, live at https://hakmimi.github.io/Blog/. **Read README.
 
 ## Commands
 
-Packages are installed with pnpm (CI: pnpm 11, Node 24), but pnpm is not on this PC's PATH: run scripts with `npm run`, and install with `npx pnpm install` (never `npm install`: it would mix lock files).
+Packages are installed with pnpm (CI: pnpm 11.3.0, Node 24), but pnpm is not on this PC's PATH: run scripts with `npm run`, and install with `npx pnpm@11.3.0 install` (same version as CI; never `npm install`: it would mix lock files).
 
 - `npm run dev`: http://localhost:4321/Blog/
 - `npm run build`: astro check + build + search index. **Run it before every PR**; it is what GitHub Pages runs.
@@ -24,6 +24,6 @@ Packages are installed with pnpm (CI: pnpm 11, Node 24), but pnpm is not on this
 - New post or finishing one: use the `/new-post` skill (`.claude/skills/new-post/`).
 
 - Every number in a post comes from the lab repo (hakmimi/ai-engineering-lab). Never invent numbers, quotes or history hooks; if a source is missing, leave a TODO and ask.
-- An article `url` must be real, or the build fails.
+- An article `url` must be a real page: open it to check. The build only checks that it looks like a URL.
 - Work on a branch and open a PR to `main`. Merging to `main` publishes; a future `pubDatetime` shows up at the daily 08:15 UTC rebuild.
 - Never commit `dist/` or `node_modules/`.
