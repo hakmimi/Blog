@@ -41,6 +41,10 @@ Rules for the reviews: [PHILOSOPHY.md](../PHILOSOPHY.md), [WRITING_GUIDELINES.md
 | The line that stopped working | scheduled 2027-01-04 | Does "think step by step" still help? | 59.9% vs 58.2%, a tie | Low | Noise band | Other reasoning budgets |
 | 109 years old | scheduled 2027-01-07 | Does JSON output hurt reasoning? | Strict reader 36–52%, lenient 93% | A "what moved?" story; a verdict may fit poorly | Scorer details in the lab | How often do scorers mislead? |
 
-## Pausing the scheduled posts (not applied)
+## Scheduled posts
 
-Six posts are merged to `main` with future dates and go live at the first 08:15 UTC rebuild on or after each date; the first is **2026-12-21**. The simplest reversible pause: one PR that sets `draft: true` in those six files' frontmatter (one line each, nothing else). Undo by setting it back to `false`. Changing dates would work too, but loses the planned schedule. Waits for the author's approval.
+**Decision (2026-12-16): the six scheduled posts publish on their planned dates.** They are not paused, and their review in this inventory can happen after they go live.
+
+Six posts are merged to `main` with future dates: 2026-12-21, 12-24, 12-28, 12-31, 2027-01-04 and 01-07. Each goes live at the first daily rebuild on or after its date. GitHub runs scheduled rebuilds on a best-effort basis and sometimes skips a day, so a post can appear one day late. If that happens, run the "Deploy site to GitHub Pages" workflow by hand from the Actions tab.
+
+If a pause is ever needed: set `draft: true` in a post's frontmatter (one line, in its own PR), and set it back to `false` to undo.
