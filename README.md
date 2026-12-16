@@ -23,7 +23,7 @@ articles:                          # the article(s) the post tests; date shows a
     url: "https://..."
     date: 2024-12-19
 topics: ["01-prompt-vs-workflow-claimsflow"]   # folder(s) under topics/ in the lab repo
-verdict: contradicted              # holds | partly | not-shown | contradicted (src/utils/verdicts.ts)
+verdict: contradicted              # optional: holds | partly | not-shown | contradicted (src/utils/verdicts.ts)
 keyResult: "One prompt 94% vs workflows 70–76%"
 series: "text-to-sql"              # optional, keys from src/utils/series.ts
 draft: false
@@ -32,16 +32,17 @@ draft: false
 
 ### Style
 
-Posts read like short essays (about 6–7 minutes):
-
-1. A true story from history that has the same shape as the result, with its source in a footnote.
-2. A photo with its credit and licence in the caption (`public/images/posts/`, free licences only).
-3. One `<p class="pivot">` line that turns from the story to the test.
-4. The test in plain first person, what surprised me, and "What I'd take from it".
-5. No tables in the text. Exact numbers, models, sizes and costs go in footnotes.
-6. End with a link to the topic's full write-up in the lab repo.
+Read [PHILOSOPHY.md](PHILOSOPHY.md) and [WRITING_GUIDELINES.md](WRITING_GUIDELINES.md). They are principles, not a template: posts are personal essays of about 6–7 minutes, with the structure chosen per post. A history story, a photo, a verdict or a limits note are welcome when they help, never required. End with a link to the topic's write-up in the lab repo.
 
 Charts live in `public/charts/<slug>.svg`; diagrams in `src/assets/images/<slug>/`.
+
+`verdict` is optional: use it when a post tests someone's claim. A substantive fix to a published finding gets a dated entry (it shows on the post; spelling fixes don't need one):
+
+```yaml
+corrections:
+  - date: 2027-01-15
+    note: "The held-out score was 63%, not 67%: a scoring bug. The conclusion still holds."
+```
 
 ## Other pages
 
@@ -49,6 +50,7 @@ Charts live in `public/charts/<slug>.svg`; diagrams in `src/assets/images/<slug>
 - **Series** (`src/utils/series.ts`): title and intro per series.
 - **Timeline**: posts ordered by the date of the article they test.
 - **About**: `src/content/pages/about.md`.
+- **Philosophy** (`/philosophy/`): rendered from [PHILOSOPHY.md](PHILOSOPHY.md), the only copy. Edit it there.
 
 ## Preview locally
 
