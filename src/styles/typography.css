@@ -180,7 +180,10 @@
 /* Topic 16's research tree is real text so it can reflow without zooming. */
 .investigation-map {
   --research-line: #89929e;
-  --research-panel: color-mix(in srgb, var(--research-line) 13%, var(--background));
+  --research-indigo: #46318c;
+  --research-model: #2055b5;
+  --research-scorer: #11695e;
+  --research-benchmark: #82347b;
   position: relative;
   left: 50%;
   width: min(65rem, calc(100vw - 2.5rem));
@@ -204,15 +207,40 @@
 .investigation-map :is(h3, table) + p {
   margin-top: 0.45rem;
 }
-.investigation-supported { --research-line: #168779; }
-.investigation-rejected { --research-line: #c44545; }
-.investigation-partial { --research-line: #d39e00; }
-.investigation-unresolved { --research-line: #397bc4; }
+.investigation-supported { --research-line: #168779; --research-badge: #176859; }
+.investigation-rejected { --research-line: #c44545; --research-badge: #a33139; }
+.investigation-partial { --research-line: #d39e00; --research-badge: #ffe19a; --research-badge-text: #472b00; }
+.investigation-unresolved { --research-line: #397bc4; --research-badge: #2055b5; }
 .investigation-map :is(.investigation-neutral, .investigation-supported, .investigation-rejected, .investigation-partial, .investigation-unresolved) {
   border: 1px solid var(--research-line);
   border-radius: 0.65rem;
-  background: var(--research-panel);
+  background: color-mix(in srgb, var(--research-line) 20%, var(--background));
   padding: 0.75rem;
+}
+.investigation-map .investigation-root {
+  --research-line: var(--research-indigo);
+}
+.investigation-map .investigation-conclusion,
+.investigation-map .investigation-branch > header {
+  background: var(--research-line);
+  color: white;
+}
+.investigation-map .investigation-conclusion {
+  --research-line: var(--research-indigo);
+}
+.investigation-branch[aria-labelledby="investigation-model"] { --research-branch: var(--research-model); }
+.investigation-branch[aria-labelledby="investigation-scorer"] { --research-branch: var(--research-scorer); }
+.investigation-branch[aria-labelledby="investigation-benchmark"] { --research-branch: var(--research-benchmark); }
+.investigation-branch > header {
+  --research-line: var(--research-branch);
+}
+.investigation-map .investigation-root thead {
+  background: var(--research-indigo);
+  color: white;
+}
+.investigation-map :is(.investigation-conclusion, .investigation-branch > header) :is(h3, strong),
+.investigation-map .investigation-root thead th {
+  color: inherit;
 }
 .investigation-map :is(.investigation-root, .investigation-conclusion, .investigation-future) {
   max-width: 44rem;
@@ -233,6 +261,7 @@
   text-align: left;
 }
 .investigation-branches {
+  --research-line: var(--research-indigo);
   position: relative;
   display: grid;
   gap: 0.9rem;
@@ -256,10 +285,14 @@
   position: absolute;
   inset: 1.4rem 100% auto auto;
   width: 0.75rem;
-  border-top: 1px solid var(--research-line);
+  border-top: 2px solid var(--research-branch);
 }
 .investigation-status {
-  display: block;
+  display: inline-block;
+  border-radius: 0.35rem;
+  padding: 0.15rem 0.45rem;
+  background: var(--research-badge);
+  color: var(--research-badge-text, white);
   font-size: 0.8125rem;
   font-weight: 650;
   margin-bottom: 0.3rem;
@@ -268,7 +301,7 @@
   max-width: 44rem;
   margin: 0 auto 0.75rem;
   padding-inline-start: 0.65rem;
-  border-inline-start: 2px solid var(--research-line);
+  border-inline-start: 2px solid var(--research-benchmark);
 }
 .investigation-map .investigation-future {
   margin-top: 0.55rem;
@@ -303,7 +336,8 @@
     position: absolute;
     inset: 0.8rem 16.666% auto;
     border: 0;
-    border-top: 1px solid var(--research-line);
+    height: 2px;
+    background: linear-gradient(90deg, var(--research-model), var(--research-scorer), var(--research-benchmark));
   }
   .investigation-branches::after {
     inset-block: auto 0.8rem;
@@ -319,7 +353,7 @@
     height: 0.85rem;
     width: 0;
     border: 0;
-    border-inline-start: 1px solid var(--research-line);
+    border-inline-start: 2px solid var(--research-branch);
   }
   .investigation-branch::after {
     inset-block: auto -0.85rem;
