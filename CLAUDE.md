@@ -21,6 +21,8 @@ Packages are installed with pnpm (CI: pnpm 11, Node 24), but pnpm is not on this
 
 ## Rules
 
+- New post or finishing one: use the `/new-post` skill (`.claude/skills/new-post/`).
+
 - Every number in a post comes from the lab repo (hakmimi/ai-engineering-lab). Never invent numbers, quotes or history hooks; if a source is missing, leave a TODO and ask.
 - An article `url` must be real, or the build fails.
 - Work on a branch and open a PR to `main`. Merging to `main` publishes; a future `pubDatetime` shows up at the daily 08:15 UTC rebuild.
