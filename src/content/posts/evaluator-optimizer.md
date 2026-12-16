@@ -12,6 +12,9 @@ articles:
 topics: ["05-evaluator-optimizer-text-to-sql"]
 verdict: contradicted # TODO(yitzhak): confirm verdict
 keyResult: "The grader said PASS to 87–94% of wrong queries" # TODO(yitzhak): confirm
+corrections:
+  - date: 2026-12-16
+    note: "Reworded two sentences and the takeaway \"Spend on the writer, not the critic\" to stay closer to the evidence: the bigger writer gained 12 points on the held-out set and only 3 on the main set. No numbers changed."
 draft: false
 ---
 
@@ -44,13 +47,13 @@ I took 120 questions from BIRD, a public text-to-SQL benchmark with real databas
 
 ## The grader said yes to almost everything
 
-The grading loops did nothing. One try with the small model got **54%** right on the main set and **59%** on held-out. The grading loops got 52–58%, at about twice the cost. One question is about 1.7 points, so that's noise.
+The grading loops did nothing. One try with the small model got **54%** right on the main set and **59%** on held-out. The grading loops got 52–58%, at about twice the cost. With 60 questions per set, a gap this small is well within noise.
 
 ![Bar chart of held-out answers right: one try 59%, every grading loop 58–61%, and one try with the bigger model 71%.](/Blog/charts/evaluator-optimizer.svg)
 
 The reason was simple, and it surprised me more than anything else in this series so far. The grader almost never disagreed. Reading only the SQL, it said PASS to **87%** of wrong queries on the main set and **94%** on held-out. Even seeing the rows, it was still 81–82%.
 
-So a PASS meant "right" only 53–59% of the time, which is just the writer's own hit rate. The grade carried no information at all. It was a horse tapping until somebody looked pleased.
+So a PASS meant "right" only 53–59% of the time, which is just the writer's own hit rate. On these questions, a PASS told me almost nothing I didn't already know. It was a horse tapping until somebody looked pleased.
 
 And sometimes it did harm. The grader asked to change an answer that was already right on 3–7% of right answers on the main set, and 11–14% on held-out.
 
@@ -78,7 +81,7 @@ That same big model was the one thing that clearly worked, but as a writer. Alon
 
 **Make the grader disagree before you believe it agrees.** A grader that never pushes back isn't checking anything. I'd keep model graders for jobs where there's nothing to run, like style, but I'd want to see them say no a few times first.
 
-**Spend on the writer, not the critic.** The big model as a grader added nothing. The big model as a writer added 12 points.
+**Try a better writer first.** The big model as a grader added nothing. The big model as a writer added 12 points on the held-out set, and only 3 on the main set.
 
 Pfungst didn't need a smarter horse, or a smarter commission. He needed one test where the answer couldn't leak through the person asking. For SQL, that test already exists. You run the query.
 

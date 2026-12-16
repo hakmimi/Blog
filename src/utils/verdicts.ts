@@ -21,8 +21,8 @@ export const VERDICTS = {
     hex: { fg: "#334155", bg: "#e2e8f0" },
   },
   contradicted: {
-    label: "Contradicted",
-    meaning: "My test found the opposite of the claim.",
+    label: "Didn't hold in my test",
+    meaning: "The claim didn't hold up in my test.",
     pill: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
     hex: { fg: "#9f1239", bg: "#ffe4e6" },
   },

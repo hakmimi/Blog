@@ -1,6 +1,6 @@
 # AI & Other Variables: The Philosophy
 
-**I test what AI companies say works.** And sometimes, I test things simply because I wonder what would happen.
+**I explore questions about AI, statistics and machine learning.** Experiments are one way I do it. Sometimes I test what AI companies say works, and sometimes I test things simply because I wonder what would happen. Other posts are arguments, or things I noticed and wanted to understand.
 
 I'm a data scientist, and to me AI is one more variable: change it, hold the rest still, and see what actually moves.
 
@@ -42,7 +42,3 @@ You shouldn't need a statistics degree to enjoy a post. If you have one, you sho
 I like a clear verdict when the evidence supports one. When it doesn't, I'd rather tell you what changed in my thinking and what I'd test next.
 
 I'm not out to prove AI companies wrong. Sometimes their advice holds up, and that's worth knowing too.
-
-## Where AI fits in
-
-I use AI to challenge ideas, write code, review experiments and edit. Choosing the question, approving the design and drawing the conclusion are my job. So are the mistakes.
