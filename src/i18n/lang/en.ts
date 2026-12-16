@@ -9,6 +9,7 @@ export default {
     archives: "Archives",
     timeline: "Timeline",
     howITest: "How I test",
+    philosophy: "Philosophy",
     search: "Search",
   },
   post: {
