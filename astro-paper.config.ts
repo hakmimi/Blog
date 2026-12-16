@@ -3,7 +3,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 // Who writes the blog: the sidebar, footer and social links read from here.
 // An empty value is hidden on the site, so nothing ever links to a placeholder.
 export const profile = {
-  name: "Yitzhak", // TODO(yitzhak): full name
+  name: "Yitzhak Hakmimi",
   tagline:
     "15 years building and validating risk models in insurance and banking.",
   photo: "", // TODO(yitzhak): add public/images/yitzhak.jpg, then set "images/yitzhak.jpg"

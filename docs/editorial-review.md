@@ -15,13 +15,28 @@ Rules for the reviews: [PHILOSOPHY.md](../PHILOSOPHY.md), [WRITING_GUIDELINES.md
 ## Waiting for the author
 
 - **Independence sentence**, removed from About and How I test until confirmed: "I'm not paid by any of the companies I test, and I don't test claims I can't reproduce."
-- **New site wording drafted for you** (homepage sidebar, About, How I test sections 6–8): check it is in your voice and accurate.
+- **New site wording drafted for you** (homepage sidebar, How I test sections 6–8): check it is in your voice and accurate. The About page is now your own text.
+- **Profile details**, empty until you supply them (an empty one is hidden): LinkedIn, email, photo, newsletter (`profile` in `astro-paper.config.ts`). The sidebar tagline still says "15 years building and validating risk models in insurance and banking"; your new About is broader. Keep it or change it.
 
 ## Needs lab work (not writing)
 
 - Intervals or a stated noise band for headline gaps, computed in the lab.
 - Re-runs on a second model where a title generalizes.
-- Raw outputs: confirm what is public in each topic folder before any post says so.
+- Raw outputs are **not public** (see below). No post or page may say they are; publishing them is a lab decision.
+
+## Philosophy vs the evidence in the lab (checked 2026-12-16)
+
+A read-only look at the public lab repo, to see which promises on the site the evidence already backs. Nothing in the lab was changed.
+
+| Promise on the site | What the lab shows | Status |
+| --- | --- | --- |
+| Code, design and results are on GitHub | All 14 topic folders have `README.md`, `results.md` and `design/design.md` | Backed |
+| Cost and time next to accuracy | Results tables checked (topics 04, 07, 09, 16) have $ and seconds per question | Backed where checked |
+| Repeated runs | Some tables show the lowest–highest repeat (09, 16); not checked for every topic | Partly checked |
+| Raw outputs / "the work you can check" | `topics/*/runs/` is git-ignored; raw data for 05, 06 and 16 and topic 06's `key.json` are too | **Not public** |
+| Predictions written before the paid runs | Design files mention expectations; git alone doesn't show they came before each run | **Not verified** |
+| Hand spot checks of answer keys | `spot-check.md` in 7 of 14 topics (04, 06, 11, 13, 14, 15, 16) | Per post: check the post says so when missing |
+| How sure a result is | No confidence intervals in the results files | Posts must speak in plain "noise" terms; intervals are lab work |
 
 ## Per post
 

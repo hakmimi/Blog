@@ -3,22 +3,44 @@ title: "About"
 description: "Who writes this blog, what it looks for, and how the experiments are done."
 ---
 
-I'm Yitzhak, a data scientist with about 15 years in analytics, most of them building risk and pricing models for insurers and banks. My job has always been to check whether a number holds up before anyone bets money on it.
+I'm Yitzhak Hakmimi, a data scientist with about 15 years of experience working with data, statistics, machine learning and, more recently, AI systems.
 
-This blog is my research notebook. To me AI is one more variable: change it, hold the rest still, and see what actually moves. I look in three directions, often in the same post:
+Much of my career has involved building models that people use to make real decisions. Along the way, I've learned that understanding why a model works is often more interesting than getting it to work in the first place.
 
-- **Testing claims.** AI companies publish a lot of advice on how to build with LLMs, and most of it comes without numbers. I take one claim, build a test with known answers on public data, and report what happened. Sometimes it holds. Often it holds only part of the way.
-- **Understanding behavior.** When a model does something unexpected, I try to find out why, and whether fixing the suspected cause makes it go away.
-- **Exploring my own questions.** Sometimes I test something simply because I wonder what would happen.
+## Why I write
 
-The question behind all of it: **what moved?** The longer version is on the [Philosophy](/Blog/philosophy/) page.
+AI & Other Variables is my personal research notebook. It's where I explore things I'm curious about, question assumptions, test ideas and occasionally discover that I was asking the wrong question.
 
-**How the posts read:** short personal essays. Many start with a true story from history that has the same shape as the result. They say plainly what happened, including what surprised me and where the result stops. Exact numbers sit in the footnotes. Related posts are grouped in series: [Text-to-SQL, tested](/Blog/series/text-to-sql/) and [Long documents, tested](/Blog/series/long-context/).
+Sometimes I start with a recommendation from an AI company. Sometimes with an unexpected result, a statistical question, or an idea I can't quite get out of my head.
 
-**How I test:** public datasets, known answers, repeated runs, and cost and time measured next to accuracy. The code and every number are on GitHub. I use AI to write code, challenge ideas, review experiments and edit; the question, the design and the conclusions are mine. See [How I test](/Blog/how-i-test/).
+I'm particularly interested in the space between AI, data science, statistics and decision-making. What makes a system reliable? How do we know an improvement is real? Why do seemingly intelligent systems make surprisingly simple mistakes?
 
-<!-- TODO(yitzhak): the "What I don't do" sentence is removed until you confirm it; its draft is in docs/editorial-review.md. -->
+And sometimes, I just want to see what happens.
 
-**Say hi:** [GitHub](https://github.com/hakmimi). Got a claim or a question you want tested? [Open an issue](https://github.com/hakmimi/ai-engineering-lab/issues/new).
+## What you'll find here
 
-<!-- TODO(yitzhak): add " · [LinkedIn](<linkedin url>) · [Email](mailto:<email>)" after the GitHub link above. -->
+Experiments, stories, observations and questions that don't always have answers.
+
+I enjoy connecting ideas from different fields — statistics, science, history, engineering and human behavior. Sometimes an old story helps explain a very modern problem.
+
+Not everything here needs to become a large experiment. Some posts may be short lab notes, others more substantial investigations, and others simply ideas worth exploring.
+
+I want the writing to be personal, accessible and enjoyable, without compromising the quality of the work behind it.
+
+**Easy to read. Hard to dismiss.**
+
+## Behind the blog
+
+The blog tells the story. The [research lab](https://github.com/hakmimi/ai-engineering-lab) holds the code, experimental design, results and supporting analysis.
+
+I use AI as a research partner — to challenge ideas, explore alternatives, write code and review experiments. The questions I choose, the decisions I make and the conclusions I draw remain my responsibility.
+
+You can read more about the [philosophy behind the blog](/Blog/philosophy/) and [how I conduct experiments](/Blog/how-i-test/).
+
+## Say hi
+
+I particularly enjoy conversations that start with a good question.
+
+If something here makes you curious, challenges an assumption of yours, or makes you disagree with me, I'd love to hear about it.
+
+[GitHub](https://github.com/hakmimi) · [Suggest a research question](https://github.com/hakmimi/ai-engineering-lab/issues/new)

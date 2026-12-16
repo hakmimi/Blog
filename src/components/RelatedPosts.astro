@@ -1,0 +1,63 @@
+---
+// "Related posts" after a post: up to 3 live posts that share its tags. Posts in the same
+// series are left out, because the series box at the top already lists them.
+// A shared rare tag counts more than a shared common one: each shared tag adds
+// 1 / (number of live posts with that tag). A tag on more than half the live posts ("evals")
+// says nothing about relatedness, so it doesn't count. No match → nothing is shown.
+import { getCollection, type CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { postFilter } from "@/utils/postFilter";
+
+type Props = { post: CollectionEntry<"posts">; class?: string };
+
+const { post, class: className } = Astro.props;
+const MAX = 3;
+
+const live = (await getCollection("posts")).filter(postFilter);
+const tagCount = new Map<string, number>();
+for (const p of live)
+  for (const tag of p.data.tags)
+    tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
+
+const related = live
+  .filter(p => p.id !== post.id)
+  .filter(p => !post.data.series || p.data.series !== post.data.series)
+  .map(p => ({
+    post: p,
+    score: p.data.tags
+      .filter(tag => post.data.tags.includes(tag))
+      .filter(tag => (tagCount.get(tag) ?? 0) <= live.length / 2)
+      .reduce((sum, tag) => sum + 1 / (tagCount.get(tag) ?? 1), 0),
+  }))
+  .filter(r => r.score > 0)
+  .sort(
+    (a, b) =>
+      b.score - a.score ||
+      b.post.data.pubDatetime.getTime() - a.post.data.pubDatetime.getTime()
+  )
+  .slice(0, MAX);
+---
+
+{
+  related.length > 0 && (
+    <nav
+      aria-label="Related posts"
+      class:list={["text-sm", className]}
+      data-pagefind-ignore
+    >
+      <h2 class="text-foreground mb-2 font-semibold">Related posts</h2>
+      <ul class="space-y-1">
+        {related.map(({ post: p }) => (
+          <li>
+            <a
+              href={getPostUrl(p.id, p.filePath, Astro.currentLocale)}
+              class="hover:text-accent underline decoration-dashed underline-offset-4"
+            >
+              {p.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

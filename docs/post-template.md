@@ -4,6 +4,7 @@
 # empty .md file inserts the same thing. The "#" lines are notes and can stay or go.
 # Read PHILOSOPHY.md and WRITING_GUIDELINES.md first. Below the frontmatter, every part is
 # optional and the order is yours: pick the shape that fits this result.
+# A short lab note or an essay: leave out source, articles, topics, verdict and keyResult.
 title: "<A finding, not a topic: what the test showed>"
 description: "<The claim, who made it, and whether it showed numbers. Then the test and the result, with numbers. 2–3 sentences.>"
 # The day *you* publish. A future date keeps the post hidden until that day.
