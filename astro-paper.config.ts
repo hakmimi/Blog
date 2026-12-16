@@ -3,9 +3,9 @@ import { defineAstroPaperConfig } from "./src/types/config";
 // Who writes the blog: the sidebar, footer and social links read from here.
 // An empty value is hidden on the site, so nothing ever links to a placeholder.
 export const profile = {
-  name: "Yitzhak", // TODO(yitzhak): full name
+  name: "Yitzhak Hakmimi",
   tagline:
-    "15 years building and validating risk models in insurance and banking.",
+    "Data scientist. About 15 years with data, statistics, machine learning and, more recently, AI systems.",
   photo: "", // TODO(yitzhak): add public/images/yitzhak.jpg, then set "images/yitzhak.jpg"
   linkedin: "", // TODO(yitzhak): linkedin url
   email: "", // TODO(yitzhak): email
@@ -20,7 +20,7 @@ export default defineAstroPaperConfig({
     // The blog name. This one value sets the header, <title>, RSS title, OG site name, share
     // images and the favicon initials ("AV"). The URL keeps its /Blog/ base (astro.config.ts).
     title: "AI & Other Variables",
-    description: "I test what AI companies say works: real claims from engineering blogs, checked on public benchmarks.",
+    description: "I test what AI companies say works, investigate unexpected AI behavior, and explore questions of my own — through experiments, not assumptions.",
     author: profile.name,
     profile: "https://github.com/hakmimi",
     ogImage: "default-og.jpg",

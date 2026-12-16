@@ -7,6 +7,7 @@ export interface UIStrings {
     archives: string;
     timeline: string;
     howITest: string;
+    philosophy: string;
     search: string;
   };
   post: {

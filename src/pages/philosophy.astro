@@ -1,0 +1,30 @@
+---
+// The Philosophy page. Its only text is PHILOSOPHY.md at the repo root, so there is one copy
+// to edit. The file's "# ..." heading becomes the page title; the rest renders as is.
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+import { Content, getHeadings } from "../../PHILOSOPHY.md";
+
+const pageTitle = getHeadings().find(h => h.depth === 1)?.text ?? "Philosophy";
+---
+
+<Layout
+  title={`Philosophy | ${config.site.title}`}
+  description="Why this blog tests AI the way it does: one variable at a time, the simple option given a fair chance, and conclusions the size of the evidence."
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={pageTitle} class="app-prose">
+    {
+      /* The file's own h1 is already the page title above, so it is hidden here. */
+    }
+    <div class="[&>h1:first-child]:hidden">
+      <Content />
+    </div>
+  </Main>
+  <Footer />
+</Layout>
