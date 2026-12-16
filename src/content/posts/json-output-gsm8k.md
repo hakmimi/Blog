@@ -53,9 +53,84 @@ The readers can also agree on a bad call. On another question, every response gi
 
 I also compared the same math questions across the nine saved answers per question. By the forgiving reader, **89 out of 100** passed every time, six failed every time, and five had mixed outcomes. The close averages mostly came from the same questions passing. Some of the apparent differences, like giving a duration in different units, came from the reader. In Last Letter, I found four questions where following the instruction literally gave five letters and the published key gave four. Both readers agreed with the key. That agreement was worth checking.
 
-<figure>
-  <img src="/Blog/charts/json-investigation.svg" alt="Research flow from the JSON question through two scores on the same answers, then checks of answer extraction, paired outcomes and benchmark keys. The strict reader missed correct answers, the forgiving reader also made errors, and the effect on problem-solving remains open." loading="lazy" width="420" />
-  <figcaption>How the investigation evolved, from the original comparison to the checks that changed my interpretation.</figcaption>
+<figure class="investigation-map" id="investigation-map" aria-labelledby="investigation-title" aria-describedby="investigation-caption">
+  <div class="investigation-root investigation-neutral">
+    <h3 id="investigation-title">Does requiring JSON make a model worse at solving problems?</h3>
+    <table aria-label="Held-out grade-school math results">
+      <thead><tr><th scope="col">Reader</th><th scope="col">Free text</th><th scope="col">Instructed JSON</th><th scope="col">Enforced JSON</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Strict</th><td>52%</td><td>39%</td><td>36%</td></tr>
+        <tr><th scope="row">Lenient</th><td>93%</td><td>93%</td><td>93%</td></tr>
+      </tbody>
+    </table>
+    <p>Both readers scored the same saved responses. The three branches show what we examined in the original comparison and the later offline follow-up.</p>
+  </div>
+  <div class="investigation-branches">
+    <section class="investigation-branch" aria-labelledby="investigation-model">
+      <header class="investigation-neutral">
+        <h3 id="investigation-model">The model</h3>
+        <p>Did problem-solving change?</p>
+      </header>
+      <div class="investigation-unresolved">
+        <span class="investigation-status">Unresolved</span>
+        <p><strong>JSON makes the model solve fewer problems.</strong></p>
+        <p>The gap nearly disappears with the lenient reader. Neither reader independently measures problem-solving.</p>
+      </div>
+      <div class="investigation-partial">
+        <span class="investigation-status">Partially supported</span>
+        <p><strong>Similar averages hide different outcomes.</strong></p>
+        <p>Of 100 math questions, 89 passed all nine attempts, six failed all nine, and five varied. Some differences came from scoring.</p>
+      </div>
+    </section>
+    <section class="investigation-branch" aria-labelledby="investigation-scorer" aria-describedby="investigation-shared">
+      <header class="investigation-neutral">
+        <h3 id="investigation-scorer">The scorer</h3>
+        <p>Did the readers understand the answers?</p>
+      </header>
+      <div class="investigation-supported">
+        <span class="investigation-status">Supported</span>
+        <p><strong>Strict scoring rejects correct answers.</strong></p>
+        <p>The strict reader rejected all nine answers giving an age of 109 years.</p>
+      </div>
+      <div class="investigation-rejected">
+        <span class="investigation-status">Rejected · follow-up claim</span>
+        <p><strong>The lenient reader always finds the intended answer.</strong></p>
+        <p>It credited 480 in costs even though the response said earnings couldn’t be determined.</p>
+      </div>
+    </section>
+    <section class="investigation-branch" aria-labelledby="investigation-benchmark" aria-describedby="investigation-shared">
+      <header class="investigation-neutral">
+        <h3 id="investigation-benchmark">The benchmark</h3>
+        <p>Can we trust the key and reader agreement?</p>
+      </header>
+      <div class="investigation-supported">
+        <span class="investigation-status">Supported by examples</span>
+        <p><strong>Reference keys can make answers look wrong.</strong></p>
+        <p>Four Last Letter items produce five letters under the literal instruction. The keys contain four.</p>
+      </div>
+      <div class="investigation-rejected">
+        <span class="investigation-status">Rejected · follow-up claim</span>
+        <p><strong>Reader agreement guarantees correctness.</strong></p>
+        <p>Both readers rejected 1 hour and 35 minutes. The key’s 95 minutes is equivalent.</p>
+      </div>
+    </section>
+  </div>
+  <p class="investigation-shared" id="investigation-shared"><strong>Shared check across scorer and benchmark.</strong> The duration key was correct. Both readers missed the unit conversion.</p>
+  <div class="investigation-conclusion investigation-neutral">
+    <h3>The apparent JSON penalty depends heavily on how we measure performance.</h3>
+    <p>The experiment shows measurement problems. An effect on actual problem-solving remains open.</p>
+  </div>
+  <div class="investigation-future investigation-unresolved">
+    <p><strong>Future work</strong> · Independently assess problem-solving, estimate scorer errors, and test a numeric field with a downstream consumer.</p>
+  </div>
+  <ul class="investigation-legend" aria-label="Evidence status legend">
+    <li class="investigation-neutral">Research step</li>
+    <li class="investigation-supported">Supported</li>
+    <li class="investigation-rejected">Rejected</li>
+    <li class="investigation-partial">Partially supported</li>
+    <li class="investigation-unresolved">Unresolved / future work</li>
+  </ul>
+  <figcaption id="investigation-caption">Three ways to investigate one score gap, using the original comparison and checks on the saved responses.</figcaption>
 </figure>
 
 “109 years old” solves the arithmetic, answers the question, and satisfies a schema that asks for a string. A program that needs a numeric age can still choke on it. All the JSON objects parsed. That tells me something about the handover and very little about whether the answer inside was right.

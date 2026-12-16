@@ -176,3 +176,157 @@
     }
   }
 }
+
+/* Topic 16's research tree is real text so it can reflow without zooming. */
+.investigation-map {
+  --research-line: #89929e;
+  --research-panel: color-mix(in srgb, var(--research-line) 13%, var(--background));
+  position: relative;
+  left: 50%;
+  width: min(65rem, calc(100vw - 2.5rem));
+  margin: 2.5rem 0;
+  transform: translateX(-50%);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.investigation-map :is(h3, p, ul, table, th, li, figcaption) {
+  margin: 0;
+}
+.investigation-map h3 {
+  font-size: 1.0625rem;
+  font-style: normal;
+  line-height: 1.3;
+}
+.investigation-map p + p {
+  margin-top: 0.35rem;
+}
+.investigation-map :is(h3, table) + p {
+  margin-top: 0.45rem;
+}
+.investigation-supported { --research-line: #168779; }
+.investigation-rejected { --research-line: #c44545; }
+.investigation-partial { --research-line: #d39e00; }
+.investigation-unresolved { --research-line: #397bc4; }
+.investigation-map :is(.investigation-neutral, .investigation-supported, .investigation-rejected, .investigation-partial, .investigation-unresolved) {
+  border: 1px solid var(--research-line);
+  border-radius: 0.65rem;
+  background: var(--research-panel);
+  padding: 0.75rem;
+}
+.investigation-map :is(.investigation-root, .investigation-conclusion, .investigation-future) {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.investigation-root table {
+  width: 100%;
+  margin-top: 0.65rem;
+  table-layout: fixed;
+  font-size: 0.875rem;
+}
+.investigation-root :is(th, td) {
+  padding: 0.3rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.investigation-root tbody th {
+  text-align: left;
+}
+.investigation-branches {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  padding-block: 1rem;
+  padding-inline-start: 1rem;
+}
+.investigation-branches::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0.25rem;
+  border-inline-start: 1px solid var(--research-line);
+}
+.investigation-branch {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.investigation-branch::before {
+  content: "";
+  position: absolute;
+  inset: 1.4rem 100% auto auto;
+  width: 0.75rem;
+  border-top: 1px solid var(--research-line);
+}
+.investigation-status {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  margin-bottom: 0.3rem;
+}
+.investigation-map .investigation-shared {
+  max-width: 44rem;
+  margin: 0 auto 0.75rem;
+  padding-inline-start: 0.65rem;
+  border-inline-start: 2px solid var(--research-line);
+}
+.investigation-map .investigation-future {
+  margin-top: 0.55rem;
+}
+.investigation-map .investigation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin-block: 0.75rem;
+  font-size: 0.8125rem;
+}
+.investigation-map .investigation-legend li {
+  padding: 0.16rem 0.45rem;
+}
+.investigation-map figcaption {
+  text-align: center;
+}
+@media (min-width: 54rem) {
+  .investigation-branches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    padding-block: 1.65rem;
+    padding-inline: 0;
+    background: linear-gradient(var(--research-line), var(--research-line)) center / 1px 100% no-repeat;
+  }
+  .investigation-branches::before,
+  .investigation-branches::after {
+    content: "";
+    position: absolute;
+    inset: 0.8rem 16.666% auto;
+    border: 0;
+    border-top: 1px solid var(--research-line);
+  }
+  .investigation-branches::after {
+    inset-block: auto 0.8rem;
+  }
+  .investigation-branch {
+    grid-template-rows: auto 1fr 1fr;
+  }
+  .investigation-branch::before,
+  .investigation-branch::after {
+    content: "";
+    position: absolute;
+    inset: -0.85rem auto auto 50%;
+    height: 0.85rem;
+    width: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--research-line);
+  }
+  .investigation-branch::after {
+    inset-block: auto -0.85rem;
+  }
+  .investigation-map .investigation-shared {
+    max-width: none;
+    width: 66%;
+    margin-inline: auto 0;
+  }
+}
