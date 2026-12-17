@@ -33,7 +33,7 @@ const claim = description.match(/^.*?[.!?](?=\s+[A-Z"'])/)?.[0] ?? description;
   >
     <Heading
       transition:name={toTransitionName(id)}
-      class="group-hover:text-accent text-lg leading-snug font-semibold tracking-tight transition-colors"
+      class="group-hover:text-accent text-xl leading-snug font-semibold tracking-tight transition-colors sm:text-2xl"
     >
       {title}
     </Heading>
@@ -43,8 +43,8 @@ const claim = description.match(/^.*?[.!?](?=\s+[A-Z"'])/)?.[0] ?? description;
     <VerdictPill verdict={data.verdict} />
     <PostMeta post={Astro.props} />
   </div>
-  {keyResult && <p class="text-foreground mt-2 text-[0.95rem] leading-snug font-semibold">{keyResult}</p>}
-  <p class="text-muted-foreground mt-1.5 line-clamp-2 text-[0.95rem] leading-relaxed" title={description}>{claim}</p>
+  {keyResult && <p class="text-foreground mt-2 text-[1.0625rem] leading-snug font-semibold">{keyResult}</p>}
+  <p class="text-muted-foreground mt-1.5 line-clamp-2 text-[1.0625rem] leading-relaxed" title={description}>{claim}</p>
   {/* Plain links, not <Tag>: its transition:name would repeat when two cards share a tag. */}
   <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs" aria-label="Tags">
     {tags.map(tag => (
